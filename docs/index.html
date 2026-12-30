@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Within human genes, the more-used exon of a mutually exclusive pair evolves under stronger constraint</title>
+<meta name="description" content="Across 124 human mutually exclusive exon (MXE) pairs in 112 genes, the more-used exon evolves under stronger constraint: higher phyloP, lower codeml dN/dS, and fewer gnomAD missense variants. Data, code, and an interactive table of all 124 pairs.">
+<meta name="author" content="Hyeon Ho Choi">
+<meta name="keywords" content="mutually exclusive exons, alternative splicing, evolutionary constraint, human genomics, phyloP, codeml, dN/dS, gnomAD, GTEx, VastDB, PHKB, bioinformatics, reproducible research">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0c2834">
+<link rel="canonical" href="https://bluewolf31666.github.io/mutually-exclusive-exon-constraint/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mutually exclusive exons · Choi 2026">
+<meta property="og:title" content="Within human genes, the more-used exon of a mutually exclusive pair evolves under stronger constraint">
+<meta property="og:description" content="124 human MXE pairs · 112 genes. The more-used exon has higher phyloP, lower dN/dS, and fewer missense variants. Data, code, and an interactive table.">
+<meta property="og:url" content="https://bluewolf31666.github.io/mutually-exclusive-exon-constraint/">
+<meta property="og:image" content="https://bluewolf31666.github.io/mutually-exclusive-exon-constraint/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mutually exclusive exon pair schematic with title: Within human genes, the more-used exon of a mutually exclusive pair evolves under stronger constraint">
+<meta property="og:locale" content="en_US">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Within human genes, the more-used exon of a mutually exclusive pair evolves under stronger constraint">
+<meta name="twitter:description" content="124 human MXE pairs · 112 genes. The more-used exon has higher phyloP, lower dN/dS, and fewer missense variants.">
+<meta name="twitter:image" content="https://bluewolf31666.github.io/mutually-exclusive-exon-constraint/assets/og-image.png">
+
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Dataset",
+      "@id": "https://bluewolf31666.github.io/mutually-exclusive-exon-constraint/#dataset",
+      "name": "Data and code for: Within human genes, the more-used exon of a mutually exclusive pair evolves under stronger constraint",
+      "description": "Tables and scripts for 124 human mutually exclusive exon pairs in 112 genes: exon use in GTEx and other sources, phyloP conservation, codeml dN/dS across mammals, gnomAD v4.1 variant counts, and a ClinVar screen.",
+      "version": "1.0.0",
+      "datePublished": "2026-12-30",
+      "license": ["https://creativecommons.org/licenses/by/4.0/", "https://creativecommons.org/licenses/by-nc/4.0/", "https://opensource.org/licenses/MIT"],
+      "identifier": "https://doi.org/10.5281/zenodo.25781229",
+      "url": "https://bluewolf31666.github.io/mutually-exclusive-exon-constraint/",
+      "codeRepository": "https://github.com/Bluewolf31666/mutually-exclusive-exon-constraint",
+      "keywords": ["mutually exclusive exons", "alternative splicing", "evolutionary constraint", "phyloP", "dN/dS", "gnomAD", "GTEx", "PHKB"],
+      "author": {
+        "@type": "Person",
+        "name": "Hyeon Ho Choi",
+        "sameAs": "https://orcid.org/0000-0003-4248-4587",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Independent researcher, Incheon, Republic of Korea"
+        }
+      }
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://bluewolf31666.github.io/mutually-exclusive-exon-constraint/#paper",
+      "headline": "Within human genes, the more-used exon of a mutually exclusive pair evolves under stronger constraint",
+      "abstract": "Across 124 human mutually exclusive exon pairs in 112 genes, an exon that is always used in brain had a higher phyloP conservation score than an exon that is never used (by 1.57, 95% interval 0.98 to 2.16). A codon model across up to nine other mammals gave weaker support (ratio 0.46, 0.24 to 0.93), and missense variants were fewer in the more-used exon relative to synonymous variants (0.88, 0.78 to 0.99).",
+      "datePublished": "2026-12-30",
+      "inLanguage": "en",
+      "url": "https://bluewolf31666.github.io/mutually-exclusive-exon-constraint/",
+      "sameAs": "https://doi.org/10.5281/zenodo.25781229",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "author": {
+        "@type": "Person",
+        "name": "Hyeon Ho Choi",
+        "sameAs": "https://orcid.org/0000-0003-4248-4587",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Independent researcher, Incheon, Republic of Korea"
+        }
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+:root{
+  --bg:#f4f7f9;
+  --surface:#ffffff;
+  --ink:#10212e;
+  --ink-2:#31485a;
+  --muted:#5f7384;
+  --line:#dce5ec;
+  --line-2:#eaeff4;
+  --teal:#0f7c7c;
+  --teal-2:#0a6161;
+  --teal-soft:#e3f3f2;
+  --teal-bright:#16a0a0;
+  --amber:#d9822b;
+  --amber-2:#a85a10;
+  --amber-soft:#fdf1e3;
+  --navy:#0b2733;
+  --radius:16px;
+  --shadow:0 1px 2px rgba(16,33,46,.05), 0 10px 28px -16px rgba(16,33,46,.22);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Apple SD Gothic Neo","Noto Sans",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.62;font-size:16px;-webkit-font-smoothing:antialiased}
+a{color:var(--teal-2);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* ---------- header / nav ---------- */
+.site-head{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:58px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:750;color:var(--ink);letter-spacing:-.01em;white-space:nowrap}
+.brand:hover{text-decoration:none}
+.brand svg{width:26px;height:26px;flex:none}
+.nav-links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{padding:6px 10px;border-radius:8px;font-size:.86rem;color:var(--ink-2);font-weight:550}
+.nav-links a:hover{background:var(--teal-soft);color:var(--teal-2);text-decoration:none}
+
+/* ---------- hero ---------- */
+.hero{position:relative;color:#fff;background:
+  radial-gradient(1100px 520px at 88% -12%,rgba(22,160,160,.38),transparent 62%),
+  radial-gradient(850px 460px at -8% 112%,rgba(217,130,43,.22),transparent 62%),
+  linear-gradient(158deg,#081d27 0%,#0c2a37 52%,#0f3947 100%);
+  overflow:hidden;padding:76px 0 60px}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:24px 24px;mask-image:linear-gradient(180deg,rgba(0,0,0,.8),transparent 85%);pointer-events:none}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--teal-bright) 0%,var(--teal) 55%,var(--amber) 100%)}
+.hero .wrap{position:relative;z-index:1}
+.eyebrow{margin:0 0 14px;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8fd8d4}
+.hero h1{margin:0;max-width:1000px;font-size:clamp(1.85rem,4.1vw,3.15rem);line-height:1.13;letter-spacing:-.025em;font-weight:800;text-wrap:balance}
+.lede{margin:20px 0 0;max-width:820px;font-size:clamp(1rem,1.5vw,1.14rem);color:#d3e3ea}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;font-size:.78rem;font-weight:600;color:#e2eff4;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.17);white-space:nowrap}
+a.pill{color:#e2eff4}
+a.pill:hover{border-color:rgba(143,216,212,.75);background:rgba(255,255,255,.12);text-decoration:none}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:var(--teal-bright);flex:none}
+.pill .dot.amber{background:var(--amber)}
+.pill .dot.soft{background:#b8cbd6}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:10px 17px;border-radius:10px;font-size:.9rem;font-weight:650;border:1px solid transparent;cursor:pointer;transition:background .15s,border-color .15s,transform .15s;line-height:1.25}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.btn-primary{background:var(--teal-bright);color:#04201f;border-color:var(--teal-bright)}
+.btn-primary:hover{background:#28b6b6}
+.btn-ghost{background:rgba(255,255,255,.06);color:#fff;border-color:rgba(255,255,255,.3)}
+.btn-ghost:hover{background:rgba(255,255,255,.14)}
+.btn-light{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn-light:hover{border-color:var(--teal);color:var(--teal-2)}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin:44px 0 0;padding-top:24px;border-top:1px solid rgba(255,255,255,.14)}
+.hero-stats div{padding-left:14px;border-left:2px solid rgba(22,160,160,.65)}
+.hero-stats b{display:block;font-size:clamp(1.45rem,2.4vw,1.9rem);font-weight:800;letter-spacing:-.02em;line-height:1.15;font-variant-numeric:tabular-nums}
+.hero-stats span{display:block;margin-top:4px;font-size:.8rem;color:#b6ccd7;line-height:1.4}
+
+/* ---------- sections ---------- */
+.section{padding:72px 0}
+.section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kicker{margin:0 0 8px;font-size:.76rem;font-weight:750;letter-spacing:.13em;text-transform:uppercase;color:var(--teal)}
+h2{margin:0;font-size:clamp(1.5rem,2.6vw,2rem);letter-spacing:-.02em;line-height:1.2;font-weight:800}
+.sub{margin:12px 0 0;max-width:820px;color:var(--muted);font-size:1rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.head-row{margin-bottom:30px}
+
+/* ---------- schematic ---------- */
+.schematic{padding:14px 16px 6px;overflow:hidden}
+.schematic-scroll{overflow-x:auto}
+.schematic svg{display:block;width:100%;min-width:760px;height:auto}
+.svg-ink{fill:var(--ink)}
+.svg-muted{fill:var(--muted)}
+.svg-teal{fill:var(--teal)}
+.svg-amber{fill:var(--amber-2)}
+.exon-pre{fill:#cfdae2}
+.exon-a{fill:var(--teal)}
+.exon-b{fill:var(--amber)}
+.intron{stroke:#8ea4b4;stroke-width:2}
+.splice{fill:none;stroke-width:2;stroke-linecap:round;stroke-dasharray:5 5;animation:dashmove 7s linear infinite}
+.splice.a{stroke:var(--teal)}
+.splice.b{stroke:var(--amber);animation-delay:-3.5s}
+@keyframes dashmove{to{stroke-dashoffset:-40}}
+@media (prefers-reduced-motion:reduce){.splice{animation:none}}
+.legend-pill{font-size:11px;font-weight:700;letter-spacing:.04em}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.mini{padding:18px 20px}
+.mini h3{margin:0 0 6px;font-size:.95rem;font-weight:750;display:flex;align-items:center;gap:8px}
+.mini h3::before{content:"";width:9px;height:9px;border-radius:3px;background:var(--teal-bright)}
+.mini:nth-child(2) h3::before{background:#1f5fa8}
+.mini:nth-child(3) h3::before{background:var(--amber)}
+.mini p{margin:0;font-size:.86rem;color:var(--muted)}
+
+/* ---------- findings ---------- */
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stat-card{padding:20px 20px 18px;position:relative;overflow:hidden}
+.stat-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--teal)}
+.stat-card.amber::before{background:var(--amber)}
+.stat-num{font-size:2.05rem;font-weight:800;letter-spacing:-.03em;line-height:1.05;color:var(--teal-2);font-variant-numeric:tabular-nums}
+.stat-card.amber .stat-num{color:var(--amber-2)}
+.stat-label{margin-top:4px;font-size:.86rem;font-weight:700;color:var(--ink)}
+.stat-text{margin:8px 0 0;font-size:.82rem;color:var(--muted);line-height:1.5}
+.ref{display:inline-block;margin-top:12px;font-size:.7rem;font-weight:700;letter-spacing:.03em;color:var(--teal-2);background:var(--teal-soft);border-radius:6px;padding:2px 7px}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.note{padding:16px 18px;border-radius:12px;font-size:.85rem;line-height:1.55}
+.note.warn{background:#fff8ee;border:1px solid #f2d7b3;color:#5c3d15}
+.note.plain{background:#eef5f8;border:1px solid #d5e4ec;color:var(--ink-2)}
+.note b{font-weight:750}
+
+/* estimates table */
+.tbl-scroll{overflow-x:auto}
+.table-simple{width:100%;border-collapse:collapse;font-size:.86rem;min-width:620px}
+.table-simple th,.table-simple td{padding:10px 12px;border-bottom:1px solid var(--line-2);text-align:left;vertical-align:top}
+.table-simple th{font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;background:#f7fafc;border-bottom:1px solid var(--line)}
+.table-simple td.num,.table-simple th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.table-simple tr:last-child td{border-bottom:0}
+.table-simple tr.hl td{background:#f2faf9}
+.table-simple td:first-child{font-weight:650}
+.table-cap{margin:10px 2px 0;font-size:.78rem;color:var(--muted)}
+.block-gap{margin-top:34px}
+
+/* PHKB */
+.phkb{display:grid;grid-template-columns:1.02fr .98fr;gap:26px;padding:26px 28px}
+.phkb h3{margin:0 0 10px;font-size:1.2rem;letter-spacing:-.01em}
+.phkb p{margin:0 0 12px;font-size:.9rem;color:var(--ink-2)}
+.phkb p.small{font-size:.8rem;color:var(--muted)}
+.bars{margin:16px 0 4px;display:grid;gap:9px}
+.bar-row{display:grid;grid-template-columns:96px 1fr 52px;gap:10px;align-items:center;font-size:.82rem}
+.bar-row .lbl{color:var(--ink-2);font-weight:600}
+.bar-row .track{height:12px;border-radius:999px;background:#e9eef2;overflow:hidden}
+.bar-row .track i{display:block;height:100%;border-radius:999px;background:var(--teal)}
+.bar-row.affected{background:var(--amber-soft);border-radius:8px;padding:4px 6px;margin:-4px -6px}
+.bar-row.affected .track{background:#f3ddc2}
+.bar-row.affected .track i{background:var(--amber)}
+.bar-row .val{text-align:right;font-variant-numeric:tabular-nums;font-weight:650;font-size:.8rem}
+.clinvar{margin-top:14px}
+.clinvar h4{margin:0 0 6px;font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.clinvar table{width:100%;border-collapse:collapse;font-size:.78rem}
+.clinvar th,.clinvar td{padding:6px 6px;border-bottom:1px solid var(--line-2);text-align:left;vertical-align:top}
+.clinvar th{color:var(--muted);font-weight:650;font-size:.68rem;text-transform:uppercase;letter-spacing:.05em}
+.clinvar td.id{font-family:var(--mono);font-size:.74rem;white-space:nowrap}
+.tag-path{color:#9c2b22;font-weight:650}
+
+/* ---------- explorer ---------- */
+.toolbar{padding:16px 18px;margin-bottom:14px;display:grid;gap:12px}
+.toolbar-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.search{flex:1 1 280px;position:relative}
+.search input{width:100%;height:42px;border:1px solid var(--line);border-radius:10px;padding:0 14px 0 38px;font-size:.92rem;font-family:inherit;color:var(--ink);background:#fff}
+.search input:focus{outline:2px solid rgba(22,160,160,.55);border-color:var(--teal-bright)}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--muted);fill:none;stroke-width:2}
+.btn-sm{padding:8px 13px;font-size:.82rem;border-radius:9px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:.8rem;font-weight:600;color:var(--ink-2);cursor:pointer;font-family:inherit;transition:background .12s,border-color .12s,color .12s}
+.chip b{font-weight:750;opacity:.65;font-variant-numeric:tabular-nums}
+.chip:hover{border-color:var(--teal);color:var(--teal-2)}
+.chip.active{background:var(--teal);border-color:var(--teal);color:#fff}
+.chip.active b{opacity:.85}
+.result-line{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 2px 10px;font-size:.8rem;color:var(--muted)}
+.result-line b{color:var(--ink)}
+.table-wrap{overflow-x:auto;border-radius:var(--radius)}
+table.pairs{width:100%;min-width:1020px;border-collapse:collapse;font-size:.83rem}
+table.pairs thead th{background:#f7fafc;border-bottom:1px solid var(--line);text-align:left;padding:10px 11px;font-size:.67rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:750;white-space:nowrap}
+table.pairs thead th[data-sort]{cursor:pointer;user-select:none}
+table.pairs thead th[data-sort]:hover{color:var(--teal-2)}
+table.pairs thead th.sorted{color:var(--teal-2)}
+.arrow{font-size:.58rem;margin-left:3px;opacity:.55}
+th.sorted .arrow{opacity:1}
+table.pairs td{padding:9px 11px;border-bottom:1px solid var(--line-2);vertical-align:middle}
+tr.pair-row{cursor:pointer}
+tr.pair-row:hover{background:#f5fbfa}
+tr.pair-row.expanded{background:#ecf8f7}
+tr.pair-row:focus-visible{outline:2px solid var(--teal);outline-offset:-2px}
+.gene-cell{display:flex;align-items:flex-start;gap:8px}
+.chev{flex:none;width:16px;height:16px;margin-top:2px;color:var(--muted);transition:transform .15s}
+tr.pair-row.expanded .chev{transform:rotate(90deg);color:var(--teal-2)}
+.gene-name{font-weight:750;font-style:italic;font-size:.94rem;letter-spacing:.005em}
+.gene-sub{display:block;font-size:.69rem;color:var(--muted);font-style:normal;font-weight:500;white-space:nowrap}
+.flag{display:inline-block;margin-top:3px;font-size:.6rem;font-weight:750;letter-spacing:.04em;text-transform:uppercase;color:var(--amber-2);background:var(--amber-soft);border-radius:5px;padding:1px 5px}
+.twin-coord{display:block;font-family:var(--mono);font-size:.72rem;color:var(--ink-2);white-space:nowrap}
+.twin-meta{display:flex;align-items:center;gap:6px;margin-top:3px;flex-wrap:wrap}
+.len{font-size:.68rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.ann{font-size:.62rem;font-weight:700;padding:1px 6px;border-radius:5px;white-space:nowrap;letter-spacing:.01em}
+.ann.mane{background:var(--teal-soft);color:var(--teal-2)}
+.ann.plus{background:#e8f0fb;color:#1f5fa8}
+.ann.out{background:#eef2f5;color:#64798a}
+.share{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.share .bar{display:inline-block;width:68px;height:8px;border-radius:999px;background:#f0cda9;overflow:hidden;flex:none}
+.share .bar i{display:block;height:100%;background:var(--teal);border-radius:999px}
+.share .val{font-size:.78rem;font-variant-numeric:tabular-nums;min-width:46px;text-align:right;font-weight:600}
+.delta-up{color:var(--teal-2);font-weight:700}
+.delta-down{color:var(--amber-2);font-weight:700}
+.cv-hit{font-weight:700;color:#9c2b22}
+.muted{color:var(--muted)}
+.mono{font-family:var(--mono);font-size:.75rem;font-variant-numeric:tabular-nums}
+tr.detail-row td{padding:0;border-bottom:1px solid var(--line)}
+.detail{padding:16px 20px 20px 44px;background:#f8fbfc;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;border-left:3px solid var(--teal)}
+.detail h4{margin:0 0 8px;font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;color:var(--teal-2);font-weight:750}
+.u-row{display:grid;grid-template-columns:66px 1fr 46px;gap:7px;align-items:center;font-size:.73rem;margin-bottom:5px}
+.u-row .track{height:8px;border-radius:999px;background:#e7edf1;overflow:hidden}
+.u-row .track i{display:block;height:100%;background:var(--teal);border-radius:999px}
+.u-row .val{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.kv{display:grid;grid-template-columns:1fr auto;gap:3px 10px;font-size:.76rem;margin:0}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.detail .foot{margin:8px 0 0;font-size:.7rem;color:var(--muted);line-height:1.45}
+.cv-table{width:100%;border-collapse:collapse;font-size:.72rem}
+.cv-table th,.cv-table td{padding:3px 4px;text-align:right;border-bottom:1px solid var(--line-2);font-variant-numeric:tabular-nums}
+.cv-table th:first-child,.cv-table td:first-child{text-align:left;color:var(--muted);font-variant-numeric:normal}
+.cv-table th{font-size:.64rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
+.empty{padding:34px 16px;text-align:center;color:var(--muted);font-size:.9rem}
+.legend-note{margin:12px 2px 0;font-size:.76rem;color:var(--muted);line-height:1.55}
+
+/* ---------- figures ---------- */
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.fig-card{padding:14px 14px 16px}
+.fig-card a{display:block}
+.fig-card img{display:block;width:100%;height:auto;border-radius:9px;border:1px solid var(--line-2);background:#fff}
+.fig-cap{margin:10px 2px 0;font-size:.78rem;color:var(--muted);line-height:1.5}
+.fig-cap b{color:var(--ink);font-weight:700}
+
+/* ---------- reproduce ---------- */
+.repro-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:20px}
+.panel{padding:22px 24px}
+.panel h3{margin:0 0 10px;font-size:1.02rem;letter-spacing:-.01em}
+.panel p{margin:0 0 10px;font-size:.86rem;color:var(--ink-2)}
+.code{position:relative;background:#0b2430;color:#e4f0f4;border-radius:12px;padding:14px 16px;font-family:var(--mono);font-size:.78rem;line-height:1.65;overflow-x:auto;white-space:pre;margin:10px 0 12px}
+.code .c{color:#7fb0b6}
+.copy{position:absolute;top:8px;right:8px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#dcecf1;font-size:.68rem;font-weight:650;border-radius:7px;padding:4px 9px;cursor:pointer;font-family:inherit}
+.copy:hover{background:rgba(255,255,255,.18)}
+.copy.copied{background:var(--teal);border-color:var(--teal);color:#fff}
+.file-list{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 18px;font-size:.78rem;margin:8px 0 0}
+.file-list div{display:flex;gap:8px;padding:4px 0;border-bottom:1px solid var(--line-2)}
+.file-list code{font-family:var(--mono);font-size:.72rem;color:var(--teal-2);white-space:nowrap;flex:none}
+.file-list span{color:var(--muted)}
+details{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:0 16px;background:#fbfdfe}
+details summary{cursor:pointer;padding:11px 0;font-size:.84rem;font-weight:650;color:var(--teal-2)}
+details[open] summary{padding-bottom:8px;border-bottom:1px solid var(--line-2)}
+details .file-list{padding-bottom:12px}
+.lic{width:100%;border-collapse:collapse;font-size:.8rem;margin-top:8px}
+.lic th,.lic td{padding:8px 8px;border-bottom:1px solid var(--line-2);text-align:left;vertical-align:top}
+.lic th{font-size:.66rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.lic code{font-family:var(--mono);font-size:.72rem;color:var(--ink-2);word-break:break-word}
+.lbadge{display:inline-block;font-size:.66rem;font-weight:750;padding:2px 7px;border-radius:6px;white-space:nowrap}
+.lbadge.by{background:#e3f3f2;color:var(--teal-2)}
+.lbadge.bync{background:#fdf1e3;color:var(--amber-2)}
+.lbadge.mit{background:#e8f0fb;color:#1f5fa8}
+.src-table{width:100%;border-collapse:collapse;font-size:.79rem;margin-top:8px}
+.src-table th,.src-table td{padding:7px 8px;border-bottom:1px solid var(--line-2);text-align:left;vertical-align:top}
+.src-table th{font-size:.66rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.ack{margin:12px 0 0;padding:12px 14px;background:#f2f7fa;border-left:3px solid var(--teal-bright);border-radius:0 8px 8px 0;font-size:.76rem;color:var(--ink-2);line-height:1.55}
+.ack b{display:block;font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--teal-2);margin-bottom:3px}
+
+/* ---------- citation ---------- */
+.cite-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:18px}
+.cite-card{padding:20px 22px}
+.cite-card h3{margin:0 0 4px;font-size:.95rem}
+.cite-card p.hint{margin:0 0 6px;font-size:.78rem;color:var(--muted)}
+.cite-card .code{white-space:pre-wrap;word-break:break-word;font-size:.76rem}
+.author-line{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:14px;font-size:.86rem;color:var(--ink-2)}
+.author-line a{font-weight:600}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);background:#fff;padding:30px 0 36px;color:var(--muted);font-size:.8rem}
+.foot-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;align-items:center}
+.foot-links{display:flex;flex-wrap:wrap;gap:6px 16px}
+.foot-links a{color:var(--ink-2);font-weight:550}
+
+/* ---------- responsive ---------- */
+@media (max-width:960px){
+  .hero-stats{grid-template-columns:repeat(2,1fr);gap:18px}
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .grid-3{grid-template-columns:1fr}
+  .phkb{grid-template-columns:1fr;padding:22px}
+  .repro-grid{grid-template-columns:1fr}
+  .cite-grid{grid-template-columns:1fr}
+  .detail{grid-template-columns:repeat(2,minmax(0,1fr));padding-left:20px}
+  .notes{grid-template-columns:1fr}
+  .nav-links a{padding:6px 8px;font-size:.82rem}
+}
+@media (max-width:680px){
+  .wrap{padding:0 16px}
+  .section{padding:52px 0}
+  .hero{padding:52px 0 44px}
+  .grid-4{grid-template-columns:1fr}
+  .figs{grid-template-columns:1fr}
+  .file-list{grid-template-columns:1fr}
+  .detail{grid-template-columns:1fr}
+  .brand span{display:none}
+  .nav-links{flex:1}
+}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Top of page">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0F2A3D"/><line x1="7" y1="32" x2="57" y2="32" stroke="#9FB3C2" stroke-width="4" stroke-linecap="round"/><rect x="9" y="23" width="9" height="18" rx="2" fill="#C8D3DC"/><rect x="21" y="21" width="14" height="22" rx="2" fill="#16A0A0"/><rect x="38" y="21" width="14" height="22" rx="2" fill="#E8943A"/><rect x="55" y="23" width="4" height="18" rx="1.5" fill="#C8D3DC"/></svg>
+      <span>MXE constraint</span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#schematic">Design</a>
+      <a href="#findings">Findings</a>
+      <a href="#explorer">Explore 124 pairs</a>
+      <a href="#figures">Figures</a>
+      <a href="#reproduce">Reproduce</a>
+      <a href="#citation">Cite</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow">Data &amp; code release v1.0.0 · 30 December 2026</p>
+    <h1>Within human genes, the more-used exon of a mutually exclusive pair evolves under stronger constraint</h1>
+    <p class="lede">Two alternative exons share one gene, one promoter and one place in the protein. Across 124 human mutually exclusive exon (MXE) pairs in 112 genes, the twin used more often carries higher conservation scores, a lower ratio of nonsynonymous to synonymous divergence, and fewer missense variants in the human population.</p>
+    <div class="pills">
+      <a class="pill" href="https://doi.org/10.5281/zenodo.25781229" target="_blank" rel="noopener"><span class="dot"></span>DOI: 10.5281/zenodo.25781229</a>
+      <a class="pill" href="https://github.com/Bluewolf31666/mutually-exclusive-exon-constraint/releases/tag/v1.0.0" target="_blank" rel="noopener"><span class="dot soft"></span>GitHub v1.0.0</a>
+      <span class="pill"><span class="dot"></span>112 genes · 124 MXE pairs</span>
+      <a class="pill" href="https://github.com/Bluewolf31666/mutually-exclusive-exon-constraint/blob/main/LICENSE.md" target="_blank" rel="noopener"><span class="dot amber"></span>Licenses: CC BY 4.0 · CC BY-NC 4.0 · MIT</a>
+    </div>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://doi.org/10.5281/zenodo.25781229" target="_blank" rel="noopener">View on Zenodo</a>
+      <a class="btn btn-ghost" href="https://github.com/Bluewolf31666/mutually-exclusive-exon-constraint" target="_blank" rel="noopener">GitHub Repo</a>
+      <a class="btn btn-ghost" href="#explorer">Explore 124 Pairs</a>
+      <a class="btn btn-ghost" href="#reproduce">Reproduce</a>
+    </div>
+    <div class="hero-stats">
+      <div><b>124</b><span>mutually exclusive exon pairs</span></div>
+      <div><b>112</b><span>human genes (GRCh38, MANE v1.5 / GENCODE v50)</span></div>
+      <div><b>99</b><span>pairs with conservation &amp; variant analyses</span></div>
+      <div><b>up to 9</b><span>other mammals in the codeml dN/dS model</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SCHEMATIC ===================== -->
+<section class="section" id="schematic">
+  <div class="wrap">
+    <div class="head-row">
+      <p class="kicker">The design</p>
+      <h2>One gene, two alternative exons</h2>
+      <p class="sub">Each transcript carries one twin or the other — not both. Because the two exons share a gene, a promoter and a position in the protein, comparing within a pair cancels gene-wide differences that complicate comparisons across genes.</p>
+    </div>
+
+    <div class="card schematic">
+      <div class="schematic-scroll">
+      <svg viewBox="0 0 980 372" role="img" aria-labelledby="svg-title svg-desc">
+        <title id="svg-title">Schematic of a mutually exclusive exon pair</title>
+        <desc id="svg-desc">A gene with two neighbouring alternative exons, twin A (teal) and twin B (orange). One mRNA includes twin A and skips twin B (the more-used twin, stronger constraint); the other includes twin B and skips twin A (the less-used twin, relaxed constraint). Comparisons are made within each pair for exon use, evolution and human variants.</desc>
+
+        <!-- gene model -->
+        <text x="20" y="26" font-size="11" font-weight="700" letter-spacing="1.4" class="svg-muted">ONE GENE · TWO MUTUALLY EXCLUSIVE EXONS</text>
+        <line x1="18" y1="84" x2="522" y2="84" class="intron"/>
+        <rect x="25" y="68" width="80" height="32" rx="5" class="exon-pre"/>
+        <rect x="145" y="66" width="106" height="36" rx="5" class="exon-a"/>
+        <rect x="290" y="66" width="106" height="36" rx="5" class="exon-b"/>
+        <rect x="435" y="68" width="80" height="32" rx="5" class="exon-pre"/>
+        <text x="198" y="57" text-anchor="middle" font-size="14" font-weight="750" class="svg-teal">Twin A</text>
+        <text x="343" y="57" text-anchor="middle" font-size="14" font-weight="750" class="svg-amber">Twin B</text>
+        <text x="198" y="124" text-anchor="middle" font-size="10.5" class="svg-muted">lower coordinate</text>
+        <text x="343" y="124" text-anchor="middle" font-size="10.5" class="svg-muted">other twin</text>
+        <path class="splice a" d="M105 84 Q125 56 145 84"/>
+        <path class="splice a" d="M251 84 Q343 38 435 84"/>
+        <path class="splice b" d="M105 84 Q197 132 290 84"/>
+        <path class="splice b" d="M396 84 Q415 114 435 84"/>
+
+        <!-- transcript 1: twin A -->
+        <text x="20" y="184" font-size="12.5" font-weight="700" class="svg-ink">mRNA with twin A <tspan class="svg-teal">· more used → stronger constraint</tspan></text>
+        <line x1="18" y1="212" x2="522" y2="212" class="intron"/>
+        <rect x="25" y="197" width="80" height="30" rx="5" class="exon-pre"/>
+        <rect x="145" y="195" width="106" height="34" rx="5" class="exon-a"/>
+        <rect x="435" y="197" width="80" height="30" rx="5" class="exon-pre"/>
+
+        <!-- transcript 2: twin B -->
+        <text x="20" y="272" font-size="12.5" font-weight="700" class="svg-ink">mRNA with twin B <tspan class="svg-amber">· less used → relaxed constraint</tspan></text>
+        <line x1="18" y1="300" x2="522" y2="300" class="intron"/>
+        <rect x="25" y="285" width="80" height="30" rx="5" class="exon-pre"/>
+        <rect x="290" y="283" width="106" height="34" rx="5" class="exon-b"/>
+        <rect x="435" y="285" width="80" height="30" rx="5" class="exon-pre"/>
+
+        <text x="20" y="352" font-size="10.5" class="svg-muted">Schematic (shown on the + strand). The more-used twin can be either twin, and use differs by tissue.</text>
+
+        <!-- right panel -->
+        <line x1="556" y1="20" x2="556" y2="346" stroke="#dce5ec" stroke-width="1.5"/>
+        <text x="582" y="34" font-size="14" font-weight="750" class="svg-ink">Compared within each pair</text>
+
+        <rect x="582" y="62" width="8" height="8" rx="2" class="exon-a"/>
+        <text x="598" y="71" font-size="12.5" font-weight="750" class="svg-ink">Use</text>
+        <text x="662" y="71" font-size="11.5" class="svg-ink">junction reads, by tissue</text>
+        <text x="662" y="88" font-size="10.5" class="svg-muted">GTEx v10 · VastDB · recount3 · ENCODE</text>
+
+        <rect x="582" y="118" width="8" height="8" rx="2" fill="#1f5fa8"/>
+        <text x="598" y="127" font-size="12.5" font-weight="750" class="svg-ink">Evolution</text>
+        <text x="662" y="127" font-size="11.5" class="svg-ink">phyloP; codeml dN/dS</text>
+        <text x="662" y="144" font-size="10.5" class="svg-muted">codon positions 1–2 · up to 9 other mammals</text>
+
+        <rect x="582" y="174" width="8" height="8" rx="2" class="exon-b"/>
+        <text x="598" y="183" font-size="12.5" font-weight="750" class="svg-ink">People</text>
+        <text x="662" y="183" font-size="11.5" class="svg-ink">missense &amp; synonymous variants</text>
+        <text x="662" y="200" font-size="10.5" class="svg-muted">gnomAD v4.1, relative to expected counts</text>
+
+        <rect x="582" y="230" width="8" height="8" rx="2" fill="#9c2b22"/>
+        <text x="598" y="239" font-size="12.5" font-weight="750" class="svg-ink">Clinical</text>
+        <text x="662" y="239" font-size="11.5" class="svg-ink">ClinVar P/LP variants by twin</text>
+        <text x="662" y="256" font-size="10.5" class="svg-muted">124-pair screen · PHKB example</text>
+
+        <line x1="582" y1="284" x2="948" y2="284" stroke="#e6edf2" stroke-width="1"/>
+        <text x="582" y="306" font-size="10.5" class="svg-muted">Rate ratio = always-used ÷ never-used twin.</text>
+        <text x="582" y="323" font-size="10.5" class="svg-muted">Paired model; intervals resample genes.</text>
+      </svg>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="card mini">
+        <h3>Use</h3>
+        <p>Share of junction reads carrying each twin in brain, heart, skeletal muscle and liver (GTEx v10). VastDB, recount3 short reads and ENCODE long reads provide independent measurements of use.</p>
+      </div>
+      <div class="card mini">
+        <h3>Evolution</h3>
+        <p>Mean phyloP over 100 vertebrates at codon positions 1–2 (position 3 as control), and codeml dN/dS (model M0, PAML 4.10.10) over human and up to nine other mammals.</p>
+      </div>
+      <div class="card mini">
+        <h3>People</h3>
+        <p>gnomAD v4.1 missense and synonymous single-nucleotide variants, modelled relative to expected counts by trinucleotide context. CpG transitions form a separate stratum.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FINDINGS ===================== -->
+<section class="section alt" id="findings">
+  <div class="wrap">
+    <div class="head-row">
+      <p class="kicker">Key findings</p>
+      <h2>The more-used twin is under stronger constraint</h2>
+      <p class="sub">Estimates compare an always-used twin with a never-used twin of the same pair (a share of 100% vs 0% on the fitted scale). Intervals are 95% gene-resampling intervals unless noted.</p>
+    </div>
+
+    <div class="grid-4">
+      <div class="card stat-card">
+        <div class="stat-num">+1.57</div>
+        <div class="stat-label">phyloP difference, codon positions 1–2</div>
+        <p class="stat-text">Always-used minus never-used twin, brain use (GTEx). 95% interval 0.98 to 2.16; 97 pairs. Codon position 3 control: +0.25 (−0.08 to 0.55). Higher in 47 of 62 pairs with a clear brain preference.</p>
+        <span class="ref">Figure 2a,b · Table 1</span>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-num">0.46×</div>
+        <div class="stat-label">codeml dN/dS ratio, always- ÷ never-used</div>
+        <p class="stat-text">Nonsynonymous relative to synonymous rate across the mammalian tree (brain use; 0.24 to 0.93; P = 0.034; 89 pairs). Weaker than phyloP: 0.61 (0.31 to 1.17) without the three most influential genes.</p>
+        <span class="ref">Figure 2c,d · Table 1</span>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-num">0.88×</div>
+        <div class="stat-label">gnomAD missense, relative to synonymous</div>
+        <p class="stat-text">97 pairs with 6,830 missense variants (brain use; 0.78 to 0.99; P = 0.035). The interval ends close to 1; we read it as support for the between-species result, not independent confirmation.</p>
+        <span class="ref">Figure 3 · Table S4</span>
+      </div>
+      <div class="card stat-card amber">
+        <div class="stat-num">14</div>
+        <div class="stat-label">pairs switch their dominant twin</div>
+        <p class="stat-text">The main twin (share ≥70% in one tissue, ≤30% in another) differs between brain, heart and skeletal muscle in 14 of 124 pairs. Most pairs keep the same dominant twin across tissues.</p>
+        <span class="ref">Figure 1b,c · Table S1</span>
+      </div>
+    </div>
+
+    <div class="notes">
+      <div class="note warn"><b>How to read these numbers.</b> phyloP and dN/dS draw on overlapping species, and brain, heart and muscle share most pairs, so none of these are independent tests. The main evidence is phyloP, which stayed when influential genes were left out. The codon-model result depends on a few genes (PFKP above all) and is not resolved without them.</div>
+      <div class="note plain"><b>Human missense signal.</b> The missense depletion was confined to residues identical in all aligned mammals (0.82, 0.73 to 0.90) and to genes that tolerate loss of one copy poorly (LOEUF &lt; 0.6: 0.76, 0.66 to 0.84). The effect is about 12% and cannot be used to classify a single variant.</div>
+    </div>
+
+    <div class="card block-gap tbl-scroll">
+      <table class="table-simple" aria-label="Table 1: rate in an always-used twin relative to a never-used twin">
+        <thead>
+          <tr>
+            <th>Use measured in</th>
+            <th class="num">Nonsynonymous divergence</th>
+            <th class="num">Synonymous divergence</th>
+            <th class="num">Ratio of the two (dN/dS)</th>
+            <th class="num">phyloP difference (codon 1–2)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="hl"><td>Brain, GTEx</td><td class="num">0.53 (0.27–1.11)</td><td class="num">1.14 (0.78–1.85)</td><td class="num"><b>0.46 (0.24–0.93)</b></td><td class="num"><b>1.57 (0.98–2.16)</b></td></tr>
+          <tr><td>Adult brain, VastDB</td><td class="num">0.32 (0.13–0.68)</td><td class="num">0.70 (0.49–0.96)</td><td class="num">0.46 (0.20–1.01)</td><td class="num">1.75 (1.12–2.40)</td></tr>
+          <tr><td>Heart, GTEx</td><td class="num">0.54 (0.25–1.24)</td><td class="num">1.24 (0.85–1.87)</td><td class="num">0.43 (0.23–0.92)</td><td class="num">1.16 (0.56–1.77)</td></tr>
+          <tr><td>Skeletal muscle, GTEx</td><td class="num">0.41 (0.20–0.90)</td><td class="num">0.85 (0.58–1.27)</td><td class="num">0.48 (0.23–1.00)</td><td class="num">0.94 (0.34–1.55)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-cap">Table 1 of the manuscript. Rate in an always-used twin relative to a never-used twin, with 95% intervals. Divergence values come from the codon model (89, 58, 79 and 75 pairs from top to bottom). The ratio of the two is a ratio of rate ratios, not a dN/dS value. The phyloP column is a difference in mean score at codon positions 1 and 2, not a ratio.</p>
+
+    <div class="card block-gap phkb">
+      <div>
+        <h3>PHKB: why the twin matters for interpretation</h3>
+        <p><i>PHKB</i> encodes a subunit of phosphorylase kinase; its loss causes glycogen storage disease type IXb, which mainly affects the liver. Exons 26 and 27 are mutually exclusive twins of 91 nucleotides each. Exon 26 is in the MANE Select transcript (NM_000293) and is the muscle form — 79% of junction reads in skeletal muscle, but 0.4% in liver. Exon 27 is the form used in liver and other non-muscle tissues.</p>
+        <p>Three loss-of-function variants in exon 26 are listed in ClinVar as pathogenic or likely pathogenic for the liver disease (Table 2, Figure 4). The classifications have not been shown to be wrong, but tissue use is evidence that should be weighed when variants in such pairs are interpreted. Across all 124 pairs, only <i>PHKB</i> met every criterion of the screen (Table S5).</p>
+        <p class="small">PHKB is an example of tissue use, not evidence for the general trend. Exon 27 has the higher phyloP score (7.40 against 6.36).</p>
+      </div>
+      <div>
+        <div class="bars" role="img" aria-label="Share of PHKB exon 26 among junction reads carrying exon 26 or 27, by tissue (GTEx v10)">
+          <div class="bar-row"><span class="lbl">Muscle</span><span class="track"><i style="width:79.4%"></i></span><span class="val">79.4%</span></div>
+          <div class="bar-row"><span class="lbl">Heart</span><span class="track"><i style="width:11.3%"></i></span><span class="val">11.3%</span></div>
+          <div class="bar-row"><span class="lbl">Brain</span><span class="track"><i style="width:0.9%"></i></span><span class="val">0.9%</span></div>
+          <div class="bar-row affected"><span class="lbl">Liver (disease tissue)</span><span class="track"><i style="width:0.4%"></i></span><span class="val">0.4%</span></div>
+        </div>
+        <p class="small">Share of exon 26 among GTEx v10 junction reads that carry either twin (pair data: <code>data/swap_pairs.csv</code>). VastDB gives 75%, 26%, 1% and 1%.</p>
+        <div class="clinvar">
+          <h4>Loss-of-function variants in PHKB exon 26 (ClinVar)</h4>
+          <table>
+            <thead><tr><th>Variation ID</th><th>Effect on NM_000293</th><th>Classification</th><th>Last evaluated</th></tr></thead>
+            <tbody>
+              <tr><td class="id"><a href="https://www.ncbi.nlm.nih.gov/clinvar/variation/2751289/" target="_blank" rel="noopener">2751289</a></td><td>p.Val782Glyfs*33</td><td class="tag-path">Pathogenic</td><td>2023-08-16</td></tr>
+              <tr><td class="id"><a href="https://www.ncbi.nlm.nih.gov/clinvar/variation/3696175/" target="_blank" rel="noopener">3696175</a></td><td>p.Gln809Thrfs*10</td><td class="tag-path">Pathogenic</td><td>2024-02-20</td></tr>
+              <tr><td class="id"><a href="https://www.ncbi.nlm.nih.gov/clinvar/variation/2775476/" target="_blank" rel="noopener">2775476</a></td><td>Splice donor after exon 26</td><td class="tag-path">Likely pathogenic</td><td>2025-07-23</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EXPLORER ===================== -->
+<section class="section" id="explorer">
+  <div class="wrap">
+    <div class="head-row">
+      <p class="kicker">Interactive table</p>
+      <h2>Explore the 124 human MXE pairs</h2>
+      <p class="sub">Every pair in <code>data/swap_pairs.csv</code>, joined with the 99-pair conservation table and codeml estimates. Search by gene, chromosome, coordinate or annotation; filter; click a column to sort; click a row to expand full detail.</p>
+    </div>
+
+    <div class="card toolbar">
+      <div class="toolbar-top">
+        <div class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="22" y2="22"/></svg>
+          <input id="q" type="search" placeholder="Search gene, chromosome, coordinate, annotation…" aria-label="Search pairs" autocomplete="off">
+        </div>
+        <button class="btn btn-light btn-sm" id="reset" type="button">Reset</button>
+        <a class="btn btn-light btn-sm" href="pairs.json" download>pairs.json ↓</a>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Filter pairs">
+        <button class="chip active" type="button" data-f="all" aria-pressed="true">All <b>124</b></button>
+        <button class="chip" type="button" data-f="cons" aria-pressed="false">Conservation &amp; variants <b>99</b></button>
+        <button class="chip" type="button" data-f="brainA" aria-pressed="false">Brain-biased A ≥70% <b>38</b></button>
+        <button class="chip" type="button" data-f="brainB" aria-pressed="false">Brain-biased B ≤30% <b>41</b></button>
+        <button class="chip" type="button" data-f="switch" aria-pressed="false">Tissue-switching <b>14</b></button>
+        <button class="chip" type="button" data-f="clinvar" aria-pressed="false">ClinVar P/LP <b>45</b></button>
+      </div>
+    </div>
+
+    <div class="result-line">
+      <span id="count" aria-live="polite">Showing 124 of 124 pairs</span>
+      <span>Twin A = exon with the lower genomic coordinate · share = fraction of junction reads carrying twin A</span>
+    </div>
+
+    <div class="card table-wrap">
+      <table class="pairs" id="tbl">
+        <thead>
+          <tr>
+            <th data-sort="g" scope="col">Gene <span class="arrow"></span></th>
+            <th scope="col">Twin A (lower coordinate)</th>
+            <th scope="col">Twin B</th>
+            <th data-sort="br" scope="col">Brain share <span class="arrow"></span></th>
+            <th data-sort="he" scope="col">Heart <span class="arrow"></span></th>
+            <th data-sort="mu" scope="col">Muscle <span class="arrow"></span></th>
+            <th data-sort="phylo" scope="col">phyloP Δ A−B <span class="arrow"></span></th>
+            <th data-sort="omega" scope="col">codeml ω A / B <span class="arrow"></span></th>
+            <th data-sort="cv" scope="col">ClinVar P/LP A / B <span class="arrow"></span></th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <p class="legend-note">Coordinates are GRCh38, 1-based and inclusive. A share is the fraction of GTEx v10 junction reads for either twin that carry twin A (brain and heart: medians over GTEx tissue groups; muscle: skeletal muscle). Brain share ≥70% or ≤30% calls a main twin. phyloP Δ is the mean phyloP100way difference at codon positions 1–2 (twin A minus twin B). codeml ω is shown where both twins had a tree-wide dS ≤ 10 (91 pairs). ClinVar counts are pathogenic / likely pathogenic variants (21 December 2026 release). Data: <a href="https://github.com/Bluewolf31666/mutually-exclusive-exon-constraint/blob/main/data/swap_pairs.csv" target="_blank" rel="noopener">swap_pairs.csv</a>, <a href="https://github.com/Bluewolf31666/mutually-exclusive-exon-constraint/blob/main/data/conservation_by_pair.csv" target="_blank" rel="noopener">conservation_by_pair.csv</a>, <a href="https://github.com/Bluewolf31666/mutually-exclusive-exon-constraint/blob/main/data/codeml_by_pair.csv" target="_blank" rel="noopener">codeml_by_pair.csv</a>.</p>
+  </div>
+</section>
+
+<!-- ===================== FIGURES ===================== -->
+<section class="section alt" id="figures">
+  <div class="wrap">
+    <div class="head-row">
+      <p class="kicker">Manuscript figures</p>
+      <h2>Four figures</h2>
+      <p class="sub">All figures are drawn by the deposited code (<code>code/make_figures.py</code> and <code>code/make_supplement.py</code>). Click a figure to open it at full size.</p>
+    </div>
+    <div class="figs">
+      <figure class="card fig-card" style="margin:0">
+        <a href="assets/figures/Figure_1.png" target="_blank" rel="noopener"><img src="assets/figures/Figure_1.png" alt="Figure 1: the main twin rarely differs between brain, heart and skeletal muscle" loading="lazy"></a>
+        <figcaption class="fig-cap"><b>Figure 1.</b> The main twin rarely differs between brain, heart and skeletal muscle. (a) A mutually exclusive pair. (b) Share of junction reads carrying the 5′ twin in pairs of tissues. (c) The 14 pairs that switch between at least two of the three tissues.</figcaption>
+      </figure>
+      <figure class="card fig-card" style="margin:0">
+        <a href="assets/figures/Figure_2.png" target="_blank" rel="noopener"><img src="assets/figures/Figure_2.png" alt="Figure 2: the more-used twin is more conserved, whichever tissue defines use" loading="lazy"></a>
+        <figcaption class="fig-cap"><b>Figure 2.</b> The more-used twin is more conserved, whichever tissue defines use. (a) Mean phyloP at codon positions 1 and 2. (b) Modelled phyloP difference, with codon position 3 as control. (c) codeml dN and dS per exon. (d) Model estimates of the rate in an always-used ÷ never-used twin.</figcaption>
+      </figure>
+      <figure class="card fig-card" style="margin:0">
+        <a href="assets/figures/Figure_3.png" target="_blank" rel="noopener"><img src="assets/figures/Figure_3.png" alt="Figure 3: the more-used twin carries fewer missense variants in the human population" loading="lazy"></a>
+        <figcaption class="fig-cap"><b>Figure 3.</b> The more-used twin carries fewer missense variants in the human population. (a) gnomAD v4.1 variants relative to expectation, always-used ÷ never-used twin. (b) Missense ratio divided by synonymous ratio. (c) Missense variants split by residue conservation in mammals.</figcaption>
+      </figure>
+      <figure class="card fig-card" style="margin:0">
+        <a href="assets/figures/Figure_4.png" target="_blank" rel="noopener"><img src="assets/figures/Figure_4.png" alt="Figure 4: PHKB variants in an exon hardly used in liver are listed as pathogenic for a mainly hepatic disease" loading="lazy"></a>
+        <figcaption class="fig-cap"><b>Figure 4.</b> In <i>PHKB</i>, variants in an exon hardly used in liver are listed as pathogenic for a mainly hepatic disease. (a) Exons 25–28 and ClinVar loss-of-function variants with variation IDs. (b) Share of exon 26 among reads carrying either twin, GTEx junction reads and ENCODE long reads.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== REPRODUCE ===================== -->
+<section class="section" id="reproduce">
+  <div class="wrap">
+    <div class="head-row">
+      <p class="kicker">Reproducibility &amp; file map</p>
+      <h2>Recompute the results</h2>
+      <p class="sub">Tested with Python 3.13 and the package versions in <code>requirements.txt</code>. No data download is needed. The two scripts take about a minute.</p>
+    </div>
+
+    <div class="repro-grid">
+      <div class="card panel">
+        <h3>Quick start</h3>
+        <div class="code"><button class="copy" type="button" data-copy="code-quick">Copy</button><span id="code-quick">python -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -r requirements.txt
+python code/make_supplement.py
+python code/make_figures.py</span></div>
+        <p>Both scripts also take a data folder and an output folder as arguments. <code>code/mxe_stats.py</code> holds the paired model and the gene resampling; resampling uses a fixed seed. Table S6 and the joined-exon values in Table S3 are records and are not recomputed. With these versions the figures match the published ones pixel by pixel.</p>
+        <table class="table-simple" style="min-width:0;margin-top:10px">
+          <thead><tr><th>File in output/</th><th>Item in the paper</th></tr></thead>
+          <tbody>
+            <tr><td>figure1_twin_exon_use.png … figure4_PHKB.png</td><td>Figures 1 to 4</td></tr>
+            <tr><td>figureS1_phyloP_without_genes.png, figureS2_divergence_checks.png</td><td>Figures S1 and S2</td></tr>
+            <tr><td>Supplementary_Tables_S1-S6.xlsx</td><td>Tables S1 to S6 (published copy in <code>supplement/</code>)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card panel">
+        <h3>Conventions</h3>
+        <p><b>Coordinates</b> are GRCh38, 1-based and inclusive.<br>
+        <b>Twin A</b> (also <code>x</code>) is the exon with the lower genomic coordinate; <b>twin B</b> (also <code>y</code>) is the other.<br>
+        <b>A share</b> is the fraction of reads for either twin that carry twin A, from 0 to 1.<br>
+        <b>obs</b>/<b>ox</b> are observed and <b>exp</b>/<b>ex</b> expected variant counts. Expected counts are relative: only the ratio between twins has meaning.</p>
+        <h3 style="margin-top:16px">Release</h3>
+        <p>Version 1.0.0, released 30 December 2026 with the preprint. DOI <a href="https://doi.org/10.5281/zenodo.25781229" target="_blank" rel="noopener">10.5281/zenodo.25781229</a> · GitHub tag <a href="https://github.com/Bluewolf31666/mutually-exclusive-exon-constraint/releases/tag/v1.0.0" target="_blank" rel="noopener">v1.0.0</a>. The website is built from the same tables by <code>docs/build_pairs.py</code>.</p>
+      </div>
+    </div>
+
+    <div class="card panel" style="margin-top:18px">
+      <h3>File map</h3>
+      <div class="file-list">
+        <div><code>data/swap_pairs.csv</code><span>The 124 pairs: coordinates, annotation, GTEx junction and pext shares, ClinVar counts</span></div>
+        <div><code>data/conservation_by_pair.csv</code><span>99 pairs: shares, variant counts, Nei-Gojobori counts, phyloP and phastCons means</span></div>
+        <div><code>data/codeml_by_pair.csv</code><span>codeml M0 estimates by pair (main, F1x4, tree2, kfix)</span></div>
+        <div><code>data/codeml_alignments.fasta, .json</code><span>Codon alignments, human and up to nine mammals, from NCBI RefSeq transcripts</span></div>
+        <div><code>data/phyloP100way_by_exon.json</code><span>UCSC scores by base (also phyloP470way and phastCons100way)</span></div>
+        <div><code>data/paired_coding_variants_by_cpg.csv</code><span>gnomAD v4.1 missense and synonymous counts, by CpG stratum</span></div>
+        <div><code>data/paired_missense_by_conserved_residue.csv</code><span>Missense counts at residues conserved or changed among mammals</span></div>
+        <div><code>data/why_tests_by_pair.csv</code><span>Missense counts by AlphaMissense class and residue shared between twins</span></div>
+        <div><code>data/second_phkb_scan.csv</code><span>Screen for the PHKB pattern (and disease tissue per gene)</span></div>
+        <div><code>data/vastdb_swap_pairs.csv</code><span>Mean VastDB shares by sample group</span></div>
+        <div><code>data/swap_pairs_new_data.csv</code><span>Shares from short-read and long-read data outside GTEx</span></div>
+        <div><code>data/long_read_check.csv</code><span>ENCODE PacBio read counts by tissue</span></div>
+        <div><code>code/make_figures.py</code><span>Figures 1–4</span></div>
+        <div><code>code/make_supplement.py</code><span>Tables S1–S6 and Figures S1–S2</span></div>
+        <div><code>code/mxe_stats.py</code><span>Paired model and gene resampling (fixed seed)</span></div>
+        <div><code>original_scripts/</code><span>Scripts that built the tables from the public sources, kept as a record</span></div>
+      </div>
+      <details>
+        <summary>All files in data/ and output conventions</summary>
+        <div class="file-list">
+          <div><code>data/codeml_raw.csv</code><span>codeml estimates by exon, before pairs with dS above 10 are left out (<code>d</code>: twin; <code>v</code>: setting)</span></div>
+          <div><code>data/codeml_joined_exons.csv</code><span>codeml on exons joined into one alignment</span></div>
+          <div><code>data/exon_sequences.json</code><span>Human exon sequences in transcript direction, with the start of the first full codon</span></div>
+          <div><code>data/paired_splice_variants.csv</code><span>Splice-site variant counts, LOEUF below 0.6</span></div>
+          <div><code>data/second_phkb_disease_tissue.csv</code><span>Affected tissue assigned to each gene for the PHKB screen</span></div>
+          <div><code>supplement/Supplementary_Tables_S1-S6.xlsx</code><span>Published copy of Tables S1–S6</span></div>
+        </div>
+        <p class="legend-note">Output mapping: <code>output/figure1_twin_exon_use.png</code> to <code>figure4_PHKB.png</code> (Figures 1–4); <code>figureS1_phyloP_without_genes.png</code>, <code>figureS2_divergence_checks.png</code> (Figures S1–S2); <code>Supplementary_Tables_S1-S6.xlsx</code> (Tables S1–S6).</p>
+      </details>
+
+      <h3 style="margin-top:22px">Licenses</h3>
+      <table class="lic">
+        <thead><tr><th>Part</th><th>Files</th><th>License</th></tr></thead>
+        <tbody>
+          <tr><td>Tables that hold VastDB values</td><td><code>data/vastdb_swap_pairs.csv</code>, <code>data/conservation_by_pair.csv</code>, <code>data/codeml_by_pair.csv</code>, <code>data/paired_coding_variants_by_cpg.csv</code>, <code>data/paired_missense_by_conserved_residue.csv</code>, <code>data/second_phkb_scan.csv</code>, <code>supplement/Supplementary_Tables_S1-S6.xlsx</code></td><td><span class="lbadge bync">CC BY-NC 4.0</span></td></tr>
+          <tr><td>Other data</td><td>All other files in <code>data/</code></td><td><span class="lbadge by">CC BY 4.0</span></td></tr>
+          <tr><td>Code</td><td><code>code/</code>, <code>original_scripts/</code></td><td><span class="lbadge mit">MIT</span></td></tr>
+        </tbody>
+      </table>
+      <p class="legend-note">The first group holds means over samples computed from VastDB, not the VastDB tables. The VastDB article (Tapial et al. 2017, doi:10.1101/gr.220962.117) is under CC BY-NC 4.0. We found no separate licence for the database itself, so the non-commercial licence is a cautious choice made here and not a term stated by VastDB for its data. Full text: <a href="https://github.com/Bluewolf31666/mutually-exclusive-exon-constraint/blob/main/LICENSE.md" target="_blank" rel="noopener">LICENSE.md</a> · <a href="https://github.com/Bluewolf31666/mutually-exclusive-exon-constraint/blob/main/LICENSE-MIT.txt" target="_blank" rel="noopener">LICENSE-MIT.txt</a>.</p>
+
+      <h3 style="margin-top:22px">Sources and acknowledgements</h3>
+      <div class="table-simple tbl-scroll" style="min-width:0">
+      <table class="src-table">
+        <thead><tr><th>Source</th><th>Used for</th><th>Terms</th></tr></thead>
+        <tbody>
+          <tr><td>GTEx v10</td><td>Junction shares</td><td>Open. Requires the acknowledgement below and the release number</td></tr>
+          <tr><td>gnomAD v4.1</td><td>Variant counts, LOEUF, pext</td><td>CC0. Do not attempt to re-identify individuals</td></tr>
+          <tr><td>VastDB</td><td>Shares, as means over samples</td><td>Article under CC BY-NC 4.0. No separate licence for the database was found</td></tr>
+          <tr><td>recount3</td><td>Short-read shares outside GTEx</td><td>Public domain</td></tr>
+          <tr><td>ENCODE</td><td>Long-read counts</td><td>Open for unrestricted use</td></tr>
+          <tr><td>UCSC Genome Browser</td><td>phyloP and phastCons scores</td><td>Free for any use. Credit UCSC</td></tr>
+          <tr><td>NCBI RefSeq, ClinVar (21 December 2026)</td><td>Sequences, classifications</td><td>No NCBI restriction on use or distribution</td></tr>
+          <tr><td>AlphaMissense</td><td>Variant counts by score class</td><td>CC BY 4.0</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="legend-note">Annotation: MANE v1.5, GENCODE v50. Divergence: codeml, PAML 4.10.10.</p>
+      <div class="ack"><b>GTEx acknowledgement</b>The Genotype-Tissue Expression (GTEx) Project was supported by the Common Fund of the Office of the Director of the National Institutes of Health, and by NCI, NHGRI, NHLBI, NIDA, NIMH, and NINDS. The data used for the analyses described in this manuscript were obtained from the GTEx Portal on 12/25/26 (release v10, dbGaP accession number phs000424.v10.p2).</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CITATION ===================== -->
+<section class="section alt" id="citation">
+  <div class="wrap">
+    <div class="head-row">
+      <p class="kicker">Citation</p>
+      <h2>Cite this record</h2>
+      <p class="sub">If you use these data or this code, please cite the Zenodo record and the paper. Details are in <a href="https://github.com/Bluewolf31666/mutually-exclusive-exon-constraint/blob/main/CITATION.cff" target="_blank" rel="noopener">CITATION.cff</a>.</p>
+    </div>
+
+    <div class="cite-grid">
+      <div class="card cite-card">
+        <h3>BibTeX</h3>
+        <p class="hint">Dataset record, version 1.0.0</p>
+        <div class="code"><button class="copy" type="button" data-copy="code-bib">Copy</button><span id="code-bib">@dataset{choi2026mxe,
+  author    = {Choi, Hyeon Ho},
+  title     = {Data and code for: Within human genes, the more-used exon of a mutually exclusive pair evolves under stronger constraint},
+  year      = {2026},
+  publisher = {Zenodo},
+  version   = {1.0.0},
+  doi       = {10.5281/zenodo.25781229},
+  url       = {https://doi.org/10.5281/zenodo.25781229},
+  note      = {ORCID: 0000-0003-4248-4587}
+}</span></div>
+      </div>
+      <div class="card cite-card">
+        <h3>APA</h3>
+        <p class="hint">Dataset record, version 1.0.0</p>
+        <div class="code"><button class="copy" type="button" data-copy="code-apa">Copy</button><span id="code-apa">Choi, H. H. (2026). Data and code for: Within human genes, the more-used exon of a mutually exclusive pair evolves under stronger constraint (Version 1.0.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25781229</span></div>
+        <p class="hint" style="margin-top:10px">Paper: Choi, H. H. (2026). Within human genes, the more-used exon of a mutually exclusive pair evolves under stronger constraint. Preprint. <a href="https://doi.org/10.5281/zenodo.25781229" target="_blank" rel="noopener">doi:10.5281/zenodo.25781229</a></p>
+        <div class="author-line">
+          <span><b>Hyeon Ho Choi</b> · Independent researcher, Incheon, Republic of Korea</span>
+          <a href="https://orcid.org/0000-0003-4248-4587" target="_blank" rel="noopener">ORCID 0000-0003-4248-4587</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-row">
+    <div>© 2026 Hyeon Ho Choi · Data CC BY 4.0 · VastDB-derived tables CC BY-NC 4.0 · Code MIT · Last updated 30 December 2026</div>
+    <div class="foot-links">
+      <a href="https://doi.org/10.5281/zenodo.25781229" target="_blank" rel="noopener">Zenodo DOI</a>
+      <a href="https://github.com/Bluewolf31666/mutually-exclusive-exon-constraint" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://orcid.org/0000-0003-4248-4587" target="_blank" rel="noopener">ORCID</a>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script id="pairs-data" type="application/json">[{"g":"MEF2D","c":"chr1","s":"-","a":"156480643-156480777","b":"156480834-156480971","la":135,"lb":138,"aa":"outside MANE","ba":"MANE Select","pid":0.37,"br":0.003,"he":0.212,"mu":0.844,"li":0.006,"cva":[0,0,0,0],"cvb":[0,2,0,0],"sw":1,"cons":1,"lo":0.285,"p12a":6.04,"p12b":5.96,"p3a":3.03,"p3b":1.23,"nga":0.0293,"ngb":0.0,"wa":0.0371,"wb":0.0001,"dsa":0.269,"dsb":4.15,"ns":8},{"g":"ABCD3","c":"chr1","s":"+","a":"94472173-94472242","b":"94473766-94473835","la":70,"lb":70,"aa":"outside MANE","ba":"MANE Select","pid":0.48,"br":0.002,"he":0.146,"mu":0.354,"li":0.002,"cva":[0,0,0,0],"cvb":[0,4,0,3],"sw":0,"cons":0},{"g":"PMF1","c":"chr1","s":"+","a":"156225557-156225668","b":"156232320-156232425","la":112,"lb":106,"aa":"outside MANE","ba":"MANE Select","pid":0.16,"br":0.037,"he":0.022,"mu":0.018,"li":0.034,"cva":[0,8,0,1],"cvb":[0,2,0,0],"sw":0,"cons":1,"lo":1.231,"p12a":-0.17,"p12b":2.74,"p3a":-0.23,"p3b":0.69,"nga":0.7998,"ngb":0.6986},{"g":"TPM3","c":"chr1","s":"-","a":"154171413-154171488","b":"154172029-154172104","la":76,"lb":76,"aa":"MANE Select","ba":"outside MANE","pid":0.4,"br":0.832,"he":0.752,"mu":0.996,"li":0.03,"cva":[0,6,1,6],"cvb":[0,3,0,1],"sw":0,"cons":1,"lo":0.511,"p12a":7.68,"p12b":4.58,"p3a":4.08,"p3b":2.05,"nga":0.0,"ngb":0.0,"wa":0.0001,"wb":0.0001,"dsa":0.176,"dsb":0.23,"ns":8},{"g":"CACNA1E","c":"chr1","s":"+","a":"181779443-181779539","b":"181781427-181781523","la":97,"lb":97,"aa":"outside MANE","ba":"MANE Select","pid":0.56,"br":0.048,"he":null,"mu":null,"li":null,"cva":[0,0,0,1],"cvb":[0,11,1,6],"sw":0,"cons":0},{"g":"SCN2A","c":"chr2","s":"+","a":"165309165-165309256","b":"165309352-165309443","la":92,"lb":92,"aa":"MANE Plus Clinical","ba":"MANE Select","pid":0.97,"br":0.06,"he":null,"mu":null,"li":null,"cva":[2,11,1,0],"cvb":[25,11,3,13],"sw":0,"cons":1,"lo":0.161,"p12a":7.37,"p12b":7.86,"p3a":4.22,"p3b":4.52,"nga":0.0,"ngb":0.0,"wa":0.0001,"wb":0.0001,"dsa":0.157,"dsb":0.438,"ns":7},{"g":"SCN3A","c":"chr2","s":"-","a":"165163618-165163709","b":"165163802-165163893","la":92,"lb":92,"aa":"MANE Select","ba":"outside MANE","pid":0.97,"br":0.929,"he":null,"mu":null,"li":null,"cva":[2,12,2,9],"cvb":[0,7,0,2],"sw":0,"cons":1,"lo":0.348,"p12a":8.01,"p12b":7.32,"p3a":3.83,"p3b":4.55,"nga":0.0,"ngb":0.1266,"wa":0.0001,"wb":0.2025,"dsa":0.45,"dsb":0.148,"ns":6},{"g":"TMEM87B","c":"chr2","s":"+","a":"112091712-112091783","b":"112095228-112095299","la":72,"lb":72,"aa":"MANE Select","ba":"outside MANE","pid":0.29,"br":0.655,"he":0.806,"mu":0.709,"li":0.975,"cva":[0,2,0,0],"cvb":[0,0,0,0],"sw":0,"cons":0},{"g":"ADAM23","c":"chr2","s":"+","a":"206605790-206605880","b":"206609910-206610000","la":91,"lb":91,"aa":"outside MANE","ba":"MANE Select","pid":0.55,"br":0.026,"he":0.004,"mu":0.02,"li":null,"cva":[0,0,0,0],"cvb":[0,1,0,0],"sw":0,"cons":0},{"g":"ACP1","c":"chr2","s":"+","a":"272037-272150","b":"272192-272305","la":114,"lb":114,"aa":"MANE Select","ba":"outside MANE","pid":0.47,"br":0.681,"he":0.807,"mu":0.786,"li":0.59,"cva":[0,0,0,0],"cvb":[0,4,0,2],"sw":0,"cons":1,"lo":1.547,"p12a":6.72,"p12b":5.89,"p3a":2.6,"p3b":2.62,"nga":0.1857,"ngb":0.203,"wa":0.1108,"wb":0.1916,"dsa":2.85,"dsb":0.985,"ns":8},{"g":"ERBB4","c":"chr2","s":"-","a":"211657754-211657828","b":"211657950-211657994","la":75,"lb":45,"aa":"MANE Select","ba":"outside MANE","pid":0.29,"br":0.664,"he":0.12,"mu":null,"li":null,"cva":[0,8,2,3],"cvb":[0,0,0,0],"sw":0,"cons":1,"lo":0.357,"p12a":4.87,"p12b":6.11,"p3a":3.27,"p3b":2.27,"nga":0.1504,"ngb":0.0499,"wa":0.16,"wb":0.0559,"dsa":0.254,"dsb":0.573,"ns":7},{"g":"NEB","c":"chr2","s":"-","a":"151533442-151533546","b":"151534215-151534319","la":105,"lb":105,"aa":"MANE Select","ba":"MANE Plus Clinical","pid":0.2,"br":0.548,"he":0.97,"mu":0.885,"li":0.942,"cva":[8,13,7,10],"cvb":[5,10,8,23],"sw":0,"cons":1,"lo":0.597,"p12a":4.93,"p12b":5.22,"p3a":2.24,"p3b":2.61,"nga":0.1926,"ngb":0.1217,"wa":0.195,"wb":0.1404,"dsa":0.722,"dsb":0.396,"ns":9},{"g":"SCN9A","c":"chr2","s":"-","a":"166304031-166304122","b":"166304238-166304329","la":92,"lb":92,"aa":"outside MANE","ba":"MANE Select","pid":0.93,"br":0.031,"he":null,"mu":null,"li":null,"cva":[0,0,0,0],"cvb":[2,23,4,9],"sw":0,"cons":1,"lo":0.855,"p12a":7.82,"p12b":7.36,"p3a":3.69,"p3b":4.56,"nga":0.0,"ngb":0.0,"wa":0.0001,"wb":0.0001,"dsa":0.217,"dsb":0.143,"ns":3},{"g":"SLC8A1","c":"chr2","s":"-","a":"40177752-40177855","b":"40178387-40178493","la":104,"lb":107,"aa":"outside MANE","ba":"MANE Select","pid":0.37,"br":0.433,"he":0.095,"mu":0.979,"li":0.998,"cva":[0,0,0,1],"cvb":[0,4,0,0],"sw":1,"cons":1,"lo":null,"p12a":4.93,"p12b":6.21,"p3a":3.56,"p3b":3.3,"nga":0.6757,"ngb":0.078,"wa":0.4253,"wb":0.1403,"dsa":0.084,"dsb":0.194,"ns":8},{"g":"RPE","c":"chr2","s":"+","a":"210003438-210003457","b":"210009657-210009736","la":20,"lb":80,"aa":"outside MANE","ba":"MANE Select","pid":0.19,"br":0.058,"he":0.032,"mu":0.077,"li":0.013,"cva":[0,0,0,0],"cvb":[0,2,0,0],"sw":0,"cons":1,"lo":0.989,"p12a":1.4,"p12b":6.78,"p3a":1.83,"p3b":1.54,"nga":1.4621,"ngb":0.0},{"g":"CACNA1D","c":"chr3","s":"+","a":"53673023-53673126","b":"53673713-53673816","la":104,"lb":104,"aa":"MANE Select","ba":"MANE Plus Clinical","pid":0.82,"br":0.51,"he":0.069,"mu":null,"li":0.114,"cva":[2,2,0,0],"cvb":[3,14,1,7],"sw":0,"cons":1,"lo":0.253,"p12a":8.32,"p12b":7.92,"p3a":3.77,"p3b":2.61,"nga":0.0703,"ngb":0.0,"wa":0.1398,"wb":0.0001,"dsa":0.119,"dsb":0.341,"ns":8},{"g":"CACNA1D","c":"chr3","s":"+","a":"53761998-53762081","b":"53762551-53762634","la":84,"lb":84,"aa":"MANE Select","ba":"outside MANE","pid":0.61,"br":0.514,"he":0.986,"mu":null,"li":0.931,"cva":[0,21,3,11],"cvb":[0,0,0,0],"sw":0,"cons":0},{"g":"PARP9","c":"chr3","s":"-","a":"122558329-122558401","b":"122558434-122558467","la":73,"lb":34,"aa":"outside MANE","ba":"MANE Select","pid":0.25,"br":0.072,"he":0.077,"mu":0.126,"li":0.113,"cva":[0,0,0,0],"cvb":[0,1,0,1],"sw":0,"cons":1,"lo":0.821,"p12a":0.3,"p12b":0.18,"p3a":0.39,"p3b":0.37,"nga":0.8637,"ngb":0.2923},{"g":"SCN5A","c":"chr3","s":"-","a":"38613743-38613834","b":"38613975-38614066","la":92,"lb":92,"aa":"MANE Select","ba":"MANE Plus Clinical","pid":0.77,"br":null,"he":0.965,"mu":0.872,"li":null,"cva":[18,25,14,16],"cvb":[0,6,5,9],"sw":0,"cons":1,"lo":0.372,"p12a":7.61,"p12b":6.85,"p3a":2.24,"p3b":3.23,"nga":0.0285,"ngb":0.0,"wa":0.029,"wb":0.0001,"dsa":0.557,"dsb":0.546,"ns":8},{"g":"ACSL1","c":"chr4","s":"-","a":"184770255-184770332","b":"184770399-184770476","la":78,"lb":78,"aa":"outside MANE","ba":"MANE Select","pid":0.38,"br":0.012,"he":0.013,"mu":0.008,"li":0.089,"cva":[0,0,0,0],"cvb":[0,2,0,0],"sw":0,"cons":1,"lo":0.555,"p12a":3.26,"p12b":4.65,"p3a":1.0,"p3b":0.9,"nga":0.3672,"ngb":0.7135,"wa":0.4436,"wb":0.6189,"dsa":1.08,"dsb":0.86,"ns":8},{"g":"FGFR3","c":"chr4","s":"+","a":"1802914-1803064","b":"1803692-1803836","la":151,"lb":145,"aa":"outside MANE","ba":"MANE Select","pid":0.38,"br":0.012,"he":0.112,"mu":null,"li":0.736,"cva":[0,9,1,10],"cvb":[9,41,9,17],"sw":0,"cons":1,"lo":0.458,"p12a":4.01,"p12b":6.79,"p3a":1.65,"p3b":2.14,"nga":0.3365,"ngb":0.0452,"wa":0.1936,"wb":0.057,"dsa":0.598,"dsb":0.97,"ns":9},{"g":"PDLIM3","c":"chr4","s":"-","a":"185514270-185514337","b":"185514703-185514890","la":68,"lb":188,"aa":"MANE Select","ba":"outside MANE","pid":0.18,"br":0.047,"he":0.173,"mu":0.969,"li":0.044,"cva":[0,19,1,6],"cvb":[0,3,0,1],"sw":1,"cons":1,"lo":1.071,"p12a":5.26,"p12b":6.74,"p3a":3.46,"p3b":1.84,"nga":0.2454,"ngb":0.0295,"wa":0.2929,"wb":0.0511,"dsa":0.552,"dsb":0.908,"ns":9},{"g":"COL25A1","c":"chr4","s":"-","a":"108941366-108941437","b":"108942209-108942268","la":72,"lb":60,"aa":"MANE Select","ba":"outside MANE","pid":0.21,"br":0.989,"he":null,"mu":0.886,"li":null,"cva":[0,4,0,0],"cvb":[0,0,0,1],"sw":0,"cons":1,"lo":1.034,"p12a":7.98,"p12b":7.52,"p3a":4.84,"p3b":3.32,"nga":0.0,"ngb":0.0,"wa":0.0001,"wb":0.0001,"dsa":0.606,"dsb":0.406,"ns":3},{"g":"CAMK2D","c":"chr4","s":"-","a":"113547644-113547716","b":"113548657-113548729","la":73,"lb":73,"aa":"MANE Select","ba":"outside MANE","pid":0.79,"br":0.286,"he":0.002,"mu":0.001,"li":0.028,"cva":[0,0,0,0],"cvb":[0,0,0,0],"sw":0,"cons":1,"lo":0.447,"p12a":7.13,"p12b":6.95,"p3a":4.03,"p3b":3.6,"nga":0.0,"ngb":0.0,"wa":0.0001,"wb":0.0001,"dsa":0.073,"dsb":0.324,"ns":9},{"g":"GALNT7","c":"chr4","s":"+","a":"173297795-173297977","b":"173298115-173298297","la":183,"lb":183,"aa":"outside MANE","ba":"MANE Select","pid":0.73,"br":0.666,"he":0.42,"mu":0.452,"li":null,"cva":[0,0,0,0],"cvb":[0,6,0,0],"sw":0,"cons":1,"lo":0.836,"p12a":7.49,"p12b":6.82,"p3a":3.06,"p3b":3.08,"nga":0.0646,"ngb":0.3309,"wa":0.0471,"wb":0.3779,"dsa":0.675,"dsb":0.422,"ns":9},{"g":"PDLIM5","c":"chr4","s":"+","a":"94575616-94576034","b":"94579521-94579537","la":419,"lb":17,"aa":"MANE Select","ba":"outside MANE","pid":0.04,"br":0.989,"he":0.927,"mu":0.402,"li":0.989,"cva":[0,23,0,2],"cvb":[0,0,0,0],"sw":0,"cons":1,"lo":0.907,"p12a":3.81,"p12b":1.97,"p3a":1.84,"p3b":3.03,"nga":0.5581,"ngb":2.2045,"wa":0.6067,"wb":0.7233,"dsa":1.301,"dsb":0.781,"ns":9},{"g":"GRIA2","c":"chr4","s":"+","a":"157361010-157361124","b":"157361538-157361652","la":115,"lb":115,"aa":"MANE Select","ba":"outside MANE","pid":0.76,"br":0.411,"he":null,"mu":null,"li":null,"cva":[6,8,0,0],"cvb":[0,3,0,0],"sw":0,"cons":1,"lo":0.15,"p12a":8.94,"p12b":8.44,"p3a":6.76,"p3b":6.76,"nga":0.0,"ngb":0.0,"wa":1.0703,"wb":0.0001,"dsa":0.0,"dsb":0.083,"ns":9},{"g":"RNF175","c":"chr4","s":"-","a":"153728207-153728361","b":"153745669-153745727","la":155,"lb":59,"aa":"MANE Select","ba":"outside MANE","pid":0.18,"br":0.971,"he":0.873,"mu":null,"li":null,"cva":[0,6,0,0],"cvb":[0,0,0,0],"sw":0,"cons":0},{"g":"MAPK10","c":"chr4","s":"-","a":"86089206-86089277","b":"86098524-86098595","la":72,"lb":72,"aa":"outside MANE","ba":"MANE Select","pid":0.7,"br":0.082,"he":0.282,"mu":0.112,"li":0.362,"cva":[0,0,0,0],"cvb":[0,4,0,0],"sw":0,"cons":1,"lo":0.54,"p12a":6.48,"p12b":7.96,"p3a":2.77,"p3b":4.2,"nga":0.1819,"ngb":0.0,"wa":0.2233,"wb":0.0001,"dsa":0.289,"dsb":0.457,"ns":8},{"g":"ACSL6","c":"chr5","s":"-","a":"131974758-131974835","b":"131974893-131974970","la":78,"lb":78,"aa":"outside MANE","ba":"MANE Select","pid":0.58,"br":0.595,"he":0.064,"mu":0.104,"li":0.49,"cva":[0,0,0,0],"cvb":[0,2,0,0],"sw":0,"cons":1,"lo":0.584,"p12a":5.86,"p12b":7.54,"p3a":3.54,"p3b":4.55,"nga":0.1351,"ngb":0.0,"wa":0.1223,"wb":0.0001,"dsa":0.728,"dsb":0.207,"ns":9},{"g":"NRG2","c":"chr5","s":"-","a":"139865115-139865173","b":"139865549-139865625","la":59,"lb":77,"aa":"outside MANE","ba":"MANE Select","pid":0.28,"br":0.414,"he":0.4,"mu":0.531,"li":null,"cva":[0,0,0,0],"cvb":[0,0,0,0],"sw":0,"cons":1,"lo":0.58,"p12a":6.52,"p12b":6.25,"p3a":4.88,"p3b":4.46,"nga":0.0,"ngb":0.0,"wa":0.993,"wb":0.0001,"dsa":0.0,"dsb":0.03,"ns":9},{"g":"P4HA2","c":"chr5","s":"-","a":"132198206-132198271","b":"132198321-132198380","la":66,"lb":60,"aa":"MANE Plus Clinical","ba":"MANE Select","pid":0.55,"br":0.214,"he":0.247,"mu":0.433,"li":0.237,"cva":[1,5,0,2],"cvb":[0,0,0,2],"sw":0,"cons":1,"lo":0.841,"p12a":6.09,"p12b":6.99,"p3a":2.52,"p3b":3.91,"nga":0.2881,"ngb":0.0141,"wa":0.3894,"wb":0.0491,"dsa":0.667,"dsb":0.467,"ns":9},{"g":"MAPK9","c":"chr5","s":"-","a":"180247439-180247510","b":"180247855-180247926","la":72,"lb":72,"aa":"MANE Select","ba":"outside MANE","pid":0.65,"br":0.58,"he":0.99,"mu":0.988,"li":0.978,"cva":[0,0,0,0],"cvb":[0,1,0,0],"sw":0,"cons":1,"lo":0.671,"p12a":7.64,"p12b":7.36,"p3a":4.41,"p3b":3.39,"nga":0.0348,"ngb":0.0,"wa":0.0689,"wb":0.0001,"dsa":0.311,"dsb":0.166,"ns":9},{"g":"MACROH2A1","c":"chr5","s":"-","a":"135350823-135350913","b":"135352946-135353045","la":91,"lb":100,"aa":"outside MANE","ba":"MANE Select","pid":0.24,"br":0.68,"he":0.834,"mu":0.965,"li":0.345,"cva":[0,0,0,0],"cvb":[0,1,0,0],"sw":0,"cons":1,"lo":0.154,"p12a":7.16,"p12b":7.3,"p3a":5.31,"p3b":5.17,"nga":0.2996,"ngb":0.0,"wa":0.256,"wb":0.1014,"dsa":0.122,"dsb":0.0,"ns":8},{"g":"GRIA1","c":"chr5","s":"+","a":"153794621-153794735","b":"153795476-153795590","la":115,"lb":115,"aa":"MANE Select","ba":"outside MANE","pid":0.79,"br":0.778,"he":null,"mu":null,"li":null,"cva":[0,3,0,1],"cvb":[0,8,0,2],"sw":0,"cons":1,"lo":0.448,"p12a":8.72,"p12b":8.27,"p3a":6.2,"p3b":6.61,"nga":0.0,"ngb":0.0,"wa":0.0001,"wb":1.052,"dsa":0.171,"dsb":0.0,"ns":9},{"g":"PLPP1","c":"chr5","s":"-","a":"55475299-55475450","b":"55490960-55491114","la":152,"lb":155,"aa":"MANE Select","ba":"outside MANE","pid":0.43,"br":0.812,"he":0.713,"mu":0.416,"li":0.907,"cva":[0,0,0,0],"cvb":[0,7,0,0],"sw":0,"cons":1,"lo":1.07,"p12a":5.67,"p12b":5.31,"p3a":2.69,"p3b":3.95,"nga":0.4857,"ngb":1.0014,"wa":0.5396,"wb":1.36,"dsa":0.284,"dsb":0.339,"ns":9},{"g":"FYN","c":"chr6","s":"-","a":"111699515-111699670","b":"111700104-111700268","la":156,"lb":165,"aa":"outside MANE","ba":"MANE Select","pid":0.46,"br":0.065,"he":0.098,"mu":0.088,"li":0.46,"cva":[0,0,0,0],"cvb":[0,3,0,0],"sw":0,"cons":1,"lo":0.215,"p12a":6.19,"p12b":7.84,"p3a":3.1,"p3b":3.45,"nga":0.4371,"ngb":0.0,"wa":0.309,"wb":0.0001,"dsa":0.419,"dsb":0.23,"ns":9},{"g":"MAPK14","c":"chr6","s":"+","a":"36095987-36096066","b":"36100188-36100267","la":80,"lb":80,"aa":"MANE Select","ba":"outside MANE","pid":0.46,"br":0.447,"he":0.917,"mu":0.967,"li":0.849,"cva":[0,0,0,0],"cvb":[0,5,0,1],"sw":0,"cons":1,"lo":0.564,"p12a":7.18,"p12b":6.37,"p3a":4.12,"p3b":3.14,"nga":0.1618,"ngb":0.0,"wa":0.3816,"wb":0.0001,"dsa":0.048,"dsb":0.474,"ns":9},{"g":"TEAD3","c":"chr6","s":"-","a":"35480060-35480122","b":"35480312-35480374","la":63,"lb":63,"aa":"outside MANE","ba":"MANE Select","pid":0.67,"br":0.234,"he":0.638,"mu":0.735,"li":0.067,"cva":[0,0,0,0],"cvb":[0,0,0,0],"sw":1,"cons":1,"lo":null,"p12a":7.35,"p12b":7.71,"p3a":3.51,"p3b":3.6,"nga":0.0,"ngb":0.0,"wa":0.0001,"wb":0.0001,"dsa":0.259,"dsb":0.153,"ns":5},{"g":"UBR2","c":"chr6","s":"+","a":"42617240-42617338","b":"42617409-42617507","la":99,"lb":99,"aa":"outside MANE","ba":"MANE Select","pid":0.58,"br":0.187,"he":0.144,"mu":0.13,"li":0.156,"cva":[0,9,0,1],"cvb":[0,1,0,0],"sw":0,"cons":1,"lo":0.472,"p12a":7.29,"p12b":7.33,"p3a":4.1,"p3b":4.35,"nga":0.0365,"ngb":0.2461,"wa":0.0672,"wb":0.2369,"dsa":0.433,"dsb":0.317,"ns":9},{"g":"EYA4","c":"chr6","s":"+","a":"133525000-133525115","b":"133525154-133525254","la":116,"lb":101,"aa":"outside MANE","ba":"MANE Select","pid":0.58,"br":0.684,"he":0.207,"mu":0.045,"li":null,"cva":[0,10,2,3],"cvb":[6,41,2,8],"sw":0,"cons":1,"lo":0.536,"p12a":8.11,"p12b":8.81,"p3a":5.34,"p3b":5.95,"nga":0.8759,"ngb":0.0,"wa":0.1586,"wb":0.0001,"dsa":1.868,"dsb":0.571,"ns":9},{"g":"EYA4","c":"chr6","s":"+","a":"133525015-133525115","b":"133525154-133525254","la":101,"lb":101,"aa":"outside MANE","ba":"MANE Select","pid":0.67,"br":0.739,"he":0.334,"mu":0.09,"li":null,"cva":[0,9,2,3],"cvb":[6,41,2,8],"sw":1,"cons":1,"lo":0.536,"p12a":8.39,"p12b":8.81,"p3a":5.16,"p3b":5.95,"nga":0.0,"ngb":0.0,"wa":0.0001,"wb":0.0001,"dsa":0.293,"dsb":0.566,"ns":8},{"g":"CALU","c":"chr7","s":"+","a":"128754262-128754455","b":"128754529-128754722","la":194,"lb":194,"aa":"MANE Select","ba":"outside MANE","pid":0.64,"br":0.822,"he":0.832,"mu":0.595,"li":0.708,"cva":[0,9,0,0],"cvb":[0,0,0,0],"sw":0,"cons":1,"lo":0.556,"p12a":6.67,"p12b":4.83,"p3a":2.1,"p3b":2.11,"nga":0.1093,"ngb":0.0993,"wa":0.2607,"wb":0.1357,"dsa":0.223,"dsb":0.3,"ns":9},{"g":"OGDH","c":"chr7","s":"+","a":"44647444-44647534","b":"44647657-44647759","la":91,"lb":103,"aa":"outside MANE","ba":"MANE Select","pid":0.44,"br":0.115,"he":0.002,"mu":0.001,"li":0.021,"cva":[0,0,0,0],"cvb":[0,2,0,1],"sw":0,"cons":1,"lo":0.415,"p12a":6.08,"p12b":7.15,"p3a":2.65,"p3b":2.39,"nga":0.106,"ngb":0.0,"wa":0.1319,"wb":0.0001,"dsa":0.217,"dsb":0.308,"ns":8},{"g":"FGFR1","c":"chr8","s":"-","a":"38421797-38421941","b":"38423025-38423175","la":145,"lb":151,"aa":"MANE Select","ba":"outside MANE","pid":0.44,"br":0.983,"he":0.975,"mu":0.968,"li":0.938,"cva":[17,26,3,10],"cvb":[0,1,0,1],"sw":0,"cons":0},{"g":"SLC39A14","c":"chr8","s":"+","a":"22409946-22410115","b":"22412037-22412206","la":170,"lb":170,"aa":"MANE Plus Clinical","ba":"MANE Select","pid":0.64,"br":0.003,"he":0.002,"mu":0.002,"li":0.64,"cva":[2,2,0,12],"cvb":[0,8,0,11],"sw":0,"cons":1,"lo":0.592,"p12a":4.91,"p12b":6.73,"p3a":1.16,"p3b":2.54,"nga":0.0396,"ngb":0.0722,"wa":0.0616,"wb":0.0191,"dsa":0.682,"dsb":0.754,"ns":7},{"g":"VPS13B","c":"chr8","s":"+","a":"99507137-99507203","b":"99507770-99507911","la":67,"lb":142,"aa":"MANE Select","ba":"MANE Plus Clinical","pid":0.26,"br":0.331,"he":0.543,"mu":0.342,"li":0.907,"cva":[1,5,0,3],"cvb":[11,40,1,24],"sw":0,"cons":1,"lo":0.708,"p12a":6.15,"p12b":6.27,"p3a":3.53,"p3b":4.54,"nga":0.3148,"ngb":0.194,"wa":0.3378,"wb":0.4361,"dsa":0.118,"dsb":0.156,"ns":7},{"g":"RIMS2","c":"chr8","s":"+","a":"103910134-103910201","b":"103910321-103910529","la":68,"lb":209,"aa":"outside MANE","ba":"MANE Select","pid":0.17,"br":0.655,"he":null,"mu":null,"li":null,"cva":[0,2,0,0],"cvb":[0,0,0,0],"sw":0,"cons":1,"lo":null,"p12a":6.48,"p12b":7.31,"p3a":4.69,"p3b":5.02,"nga":0.4659,"ngb":0.213,"wa":1.2423,"wb":0.2975,"dsa":0.134,"dsb":0.278,"ns":8},{"g":"SLC7A2","c":"chr8","s":"+","a":"17554560-17554699","b":"17554946-17555082","la":140,"lb":137,"aa":"MANE Select","ba":"outside MANE","pid":0.54,"br":0.98,"he":0.538,"mu":0.18,"li":0.064,"cva":[0,14,0,1],"cvb":[0,1,0,0],"sw":1,"cons":1,"lo":1.13,"p12a":7.06,"p12b":6.77,"p3a":4.3,"p3b":3.12,"nga":0.1034,"ngb":0.0547,"wa":0.1242,"wb":0.0563,"dsa":0.335,"dsb":0.762,"ns":9},{"g":"CACNA1B","c":"chr9","s":"+","a":"138101104-138101200","b":"138102711-138102807","la":97,"lb":97,"aa":"outside MANE","ba":"MANE Select","pid":null,"br":0.045,"he":null,"mu":null,"li":null,"cva":[0,0,0,0],"cvb":[1,8,1,5],"sw":0,"cons":0},{"g":"PRUNE2","c":"chr9","s":"-","a":"76624452-76624490","b":"76625023-76625058","la":39,"lb":36,"aa":"MANE Select","ba":"outside MANE","pid":0.33,"br":0.481,"he":0.057,"mu":0.061,"li":null,"cva":[0,0,0,0],"cvb":[0,0,0,0],"sw":0,"cons":1,"lo":0.689,"p12a":4.64,"p12b":3.93,"p3a":1.98,"p3b":2.26,"nga":0.0,"ngb":0.1644,"wa":0.0001,"wb":0.0546,"dsa":1.042,"dsb":1.389,"ns":8},{"g":"COL5A1","c":"chr9","s":"+","a":"134829976-134830044","b":"134830108-134830176","la":69,"lb":69,"aa":"MANE Select","ba":"outside MANE","pid":0.48,"br":0.908,"he":0.725,"mu":0.774,"li":0.664,"cva":[2,14,4,10],"cvb":[1,10,1,5],"sw":0,"cons":1,"lo":0.089,"p12a":7.2,"p12b":6.91,"p3a":3.5,"p3b":3.59,"nga":0.0129,"ngb":0.0127,"wa":0.0267,"wb":0.0161,"dsa":0.788,"dsb":1.205,"ns":9},{"g":"DNM1","c":"chr9","s":"+","a":"128224251-128224389","b":"128226035-128226086","la":139,"lb":52,"aa":"MANE Select","ba":"outside MANE","pid":0.3,"br":0.601,"he":0.963,"mu":0.905,"li":0.888,"cva":[1,14,1,14],"cvb":[1,1,0,0],"sw":0,"cons":1,"lo":0.417,"p12a":7.81,"p12b":8.49,"p3a":4.66,"p3b":3.84,"nga":0.0277,"ngb":0.0,"wa":0.0324,"wb":0.0001,"dsa":0.561,"dsb":0.361,"ns":9},{"g":"DNM1","c":"chr9","s":"+","a":"128224251-128224389","b":"128226035-128226173","la":139,"lb":139,"aa":"MANE Select","ba":"MANE Plus Clinical","pid":0.67,"br":0.51,"he":0.944,"mu":0.857,"li":0.853,"cva":[1,14,1,14],"cvb":[1,11,1,1],"sw":0,"cons":1,"lo":0.417,"p12a":7.81,"p12b":7.33,"p3a":4.66,"p3b":3.78,"nga":0.0277,"ngb":0.0235,"wa":0.0324,"wb":0.0238,"dsa":0.561,"dsb":0.426,"ns":9},{"g":"ABCA1","c":"chr9","s":"-","a":"104817226-104817304","b":"104817332-104817404","la":79,"lb":73,"aa":"outside MANE","ba":"MANE Select","pid":0.23,"br":0.157,"he":0.118,"mu":0.058,"li":0.064,"cva":[0,0,0,0],"cvb":[1,11,2,9],"sw":0,"cons":1,"lo":0.563,"p12a":1.81,"p12b":6.82,"p3a":1.78,"p3b":2.22,"nga":0.6875,"ngb":0.0,"wa":0.7481,"wb":0.0001,"dsa":0.145,"dsb":0.13,"ns":8},{"g":"TPM2","c":"chr9","s":"-","a":"35684732-35684807","b":"35685064-35685130","la":76,"lb":67,"aa":"MANE Select","ba":"outside MANE","pid":0.4,"br":0.738,"he":0.737,"mu":0.998,"li":0.352,"cva":[4,7,0,6],"cvb":[0,2,0,1],"sw":0,"cons":1,"lo":0.87,"p12a":7.49,"p12b":4.75,"p3a":3.34,"p3b":1.51,"nga":0.0,"ngb":0.0508,"wa":0.0001,"wb":0.0223,"dsa":0.4,"dsb":1.0,"ns":9},{"g":"TPM2","c":"chr9","s":"-","a":"35684732-35684807","b":"35685064-35685139","la":76,"lb":76,"aa":"MANE Select","ba":"outside MANE","pid":0.4,"br":0.615,"he":0.62,"mu":0.994,"li":0.3,"cva":[4,7,0,6],"cvb":[0,3,0,1],"sw":0,"cons":1,"lo":0.87,"p12a":7.49,"p12b":4.56,"p3a":3.34,"p3b":1.4,"nga":0.0,"ngb":0.0356,"wa":0.0001,"wb":0.0211,"dsa":0.4,"dsb":0.891,"ns":9},{"g":"PFKP","c":"chr10","s":"+","a":"3119892-3120044","b":"3125097-3125249","la":153,"lb":153,"aa":"MANE Select","ba":"outside MANE","pid":0.47,"br":0.997,"he":0.998,"mu":0.998,"li":0.987,"cva":[0,14,0,2],"cvb":[0,0,0,1],"sw":0,"cons":1,"lo":1.286,"p12a":6.52,"p12b":3.84,"p3a":1.14,"p3b":0.5,"nga":0.0376,"ngb":0.4097,"wa":0.0285,"wb":0.2715,"dsa":2.416,"dsb":3.454,"ns":7},{"g":"IDE","c":"chr10","s":"-","a":"92478645-92478789","b":"92479277-92479421","la":145,"lb":145,"aa":"outside MANE","ba":"MANE Select","pid":0.52,"br":0.125,"he":0.197,"mu":0.279,"li":0.112,"cva":[0,0,0,0],"cvb":[0,3,0,0],"sw":0,"cons":1,"lo":0.638,"p12a":6.78,"p12b":8.35,"p3a":5.39,"p3b":5.14,"nga":0.2176,"ngb":0.0162,"wa":0.1876,"wb":0.0659,"dsa":0.284,"dsb":0.177,"ns":9},{"g":"MALRD1","c":"chr10","s":"+","a":"19450307-19450490","b":"19488960-19489173","la":184,"lb":214,"aa":"MANE Select","ba":"outside MANE","pid":0.15,"br":null,"he":0.031,"mu":null,"li":null,"cva":[0,0,0,1],"cvb":[0,0,0,0],"sw":0,"cons":0},{"g":"LDB3","c":"chr10","s":"+","a":"86681436-86681803","b":"86685678-86685700","la":368,"lb":23,"aa":"MANE Select","ba":"MANE Plus Clinical","pid":0.03,"br":0.74,"he":0.567,"mu":0.003,"li":null,"cva":[6,105,36,86],"cvb":[0,9,1,3],"sw":1,"cons":1,"lo":0.864,"p12a":2.77,"p12b":3.82,"p3a":1.4,"p3b":2.43,"nga":0.7326,"ngb":1.2955,"wa":0.5456,"wb":0.4694,"dsa":1.307,"dsb":0.171,"ns":6},{"g":"COL13A1","c":"chr10","s":"+","a":"69897475-69897531","b":"69898697-69898762","la":57,"lb":66,"aa":"outside MANE","ba":"MANE Select","pid":0.14,"br":0.292,"he":0.552,"mu":0.109,"li":null,"cva":[3,10,0,2],"cvb":[2,8,1,3],"sw":0,"cons":1,"lo":0.886,"p12a":3.2,"p12b":4.9,"p3a":0.7,"p3b":2.44,"nga":0.873,"ngb":0.0,"wa":0.76,"wb":0.0001,"dsa":0.581,"dsb":0.322,"ns":4},{"g":"ATE1","c":"chr10","s":"-","a":"121898841-121898969","b":"121899866-121899994","la":129,"lb":129,"aa":"outside MANE","ba":"MANE Select","pid":0.35,"br":0.659,"he":0.73,"mu":0.76,"li":0.619,"cva":[0,0,0,1],"cvb":[0,5,0,0],"sw":0,"cons":1,"lo":0.687,"p12a":5.75,"p12b":6.68,"p3a":2.89,"p3b":3.58,"nga":0.2047,"ngb":0.2936,"wa":0.4377,"wb":0.3115,"dsa":0.643,"dsb":0.709,"ns":9},{"g":"MAPK8","c":"chr10","s":"+","a":"48424088-48424159","b":"48424514-48424585","la":72,"lb":72,"aa":"MANE Select","ba":"outside MANE","pid":0.7,"br":0.581,"he":0.049,"mu":0.067,"li":0.017,"cva":[0,0,0,0],"cvb":[0,0,0,0],"sw":0,"cons":1,"lo":0.532,"p12a":8.19,"p12b":8.12,"p3a":4.82,"p3b":4.49,"nga":0.0,"ngb":0.0,"wa":0.0001,"wb":0.1136,"dsa":0.044,"dsb":0.0,"ns":9},{"g":"FGFR2","c":"chr10","s":"-","a":"121517319-121517463","b":"121518682-121518829","la":145,"lb":148,"aa":"MANE Select","ba":"MANE Plus Clinical","pid":0.51,"br":0.99,"he":0.98,"mu":null,"li":0.436,"cva":[53,26,9,11],"cvb":[0,5,0,5],"sw":0,"cons":1,"lo":0.278,"p12a":7.56,"p12b":6.31,"p3a":3.72,"p3b":3.36,"nga":0.0,"ngb":0.0748,"wa":0.0001,"wb":0.0898,"dsa":0.313,"dsb":0.407,"ns":9},{"g":"CACNB2","c":"chr10","s":"+","a":"18514236-18514369","b":"18514511-18514530","la":134,"lb":20,"aa":"MANE Select","ba":"outside MANE","pid":0.07,"br":0.866,"he":0.993,"mu":null,"li":null,"cva":[0,27,2,14],"cvb":[0,1,2,1],"sw":0,"cons":1,"lo":0.77,"p12a":7.07,"p12b":7.23,"p3a":4.34,"p3b":5.12,"nga":0.1311,"ngb":0.5074},{"g":"CACNB2","c":"chr10","s":"+","a":"18514236-18514369","b":"18514980-18515041","la":134,"lb":62,"aa":"MANE Select","ba":"outside MANE","pid":0.18,"br":0.98,"he":0.983,"mu":null,"li":null,"cva":[0,27,2,14],"cvb":[0,1,1,1],"sw":0,"cons":1,"lo":0.77,"p12a":7.07,"p12b":3.04,"p3a":4.34,"p3b":3.03,"nga":0.5263,"ngb":0.125,"wa":0.6971,"wb":0.1104,"dsa":0.03,"dsb":0.188,"ns":5},{"g":"P4HA1","c":"chr10","s":"-","a":"73043887-73043957","b":"73044981-73045051","la":71,"lb":71,"aa":"outside MANE","ba":"MANE Select","pid":0.57,"br":0.467,"he":0.517,"mu":0.408,"li":0.543,"cva":[1,0,0,1],"cvb":[1,4,0,1],"sw":0,"cons":1,"lo":0.429,"p12a":7.02,"p12b":7.56,"p3a":2.83,"p3b":4.26,"nga":0.0,"ngb":1.3191,"wa":0.0001,"wb":0.7887,"dsa":0.405,"dsb":0.053,"ns":9},{"g":"DLG2","c":"chr11","s":"-","a":"83483253-83483298","b":"83484129-83484228","la":46,"lb":100,"aa":"outside MANE","ba":"MANE Select","pid":0.15,"br":0.675,"he":0.669,"mu":null,"li":null,"cva":[0,0,0,0],"cvb":[0,6,0,0],"sw":0,"cons":1,"lo":0.444,"p12a":6.53,"p12b":6.81,"p3a":5.42,"p3b":5.12,"nga":0.0,"ngb":0.0,"wa":1.0805,"wb":0.102,"dsa":0.0,"dsb":0.0,"ns":8},{"g":"STX3","c":"chr11","s":"+","a":"59795372-59795482","b":"59795602-59795712","la":111,"lb":111,"aa":"MANE Select","ba":"outside MANE","pid":0.57,"br":0.816,"he":0.922,"mu":0.905,"li":0.973,"cva":[4,9,0,9],"cvb":[0,0,0,1],"sw":0,"cons":1,"lo":0.748,"p12a":4.77,"p12b":7.53,"p3a":0.4,"p3b":1.62,"nga":0.0833,"ngb":0.0444,"wa":0.0242,"wb":0.012,"dsa":4.05,"dsb":1.937,"ns":6},{"g":"TNNT3","c":"chr11","s":"+","a":"1936214-1936254","b":"1936963-1937003","la":41,"lb":41,"aa":"outside MANE","ba":"MANE Select","pid":0.31,"br":0.21,"he":0.009,"mu":0.249,"li":0.228,"cva":[0,0,0,2],"cvb":[0,12,0,3],"sw":0,"cons":1,"lo":0.866,"p12a":1.66,"p12b":4.15,"p3a":1.01,"p3b":1.41,"nga":0.656,"ngb":0.108,"wa":0.1381,"wb":0.012,"dsa":0.686,"dsb":7.556,"ns":8},{"g":"PHF21A","c":"chr11","s":"-","a":"45945840-45946003","b":"45946076-45946098","la":164,"lb":23,"aa":"MANE Select","ba":"outside MANE","pid":0.07,"br":0.76,"he":0.931,"mu":0.931,"li":0.942,"cva":[0,14,2,7],"cvb":[0,0,0,0],"sw":0,"cons":1,"lo":0.149,"p12a":6.28,"p12b":7.17,"p3a":4.2,"p3b":4.82,"nga":0.2767,"ngb":0.2955},{"g":"GRIA4","c":"chr11","s":"+","a":"105965947-105966061","b":"105971914-105972028","la":115,"lb":115,"aa":"outside MANE","ba":"MANE Select","pid":0.74,"br":0.428,"he":null,"mu":null,"li":null,"cva":[0,3,0,0],"cvb":[0,14,0,0],"sw":0,"cons":1,"lo":0.412,"p12a":8.84,"p12b":8.6,"p3a":5.31,"p3b":6.04,"nga":0.0,"ngb":0.0,"wa":0.1123,"wb":0.0001,"dsa":0.0,"dsb":0.101,"ns":8},{"g":"RAB6A","c":"chr11","s":"-","a":"73718613-73718718","b":"73718785-73718890","la":106,"lb":106,"aa":"MANE Select","ba":"outside MANE","pid":0.91,"br":0.641,"he":0.432,"mu":0.774,"li":0.332,"cva":[0,0,0,0],"cvb":[0,1,0,1],"sw":0,"cons":1,"lo":0.558,"p12a":6.71,"p12b":7.89,"p3a":3.61,"p3b":3.87,"nga":0.0,"ngb":0.0,"wa":0.0001,"wb":0.0001,"dsa":0.103,"dsb":0.259,"ns":9},{"g":"CACNA1C","c":"chr12","s":"+","a":"2504436-2504539","b":"2504842-2504945","la":104,"lb":104,"aa":"MANE Plus Clinical","ba":"MANE Select","pid":0.71,"br":0.673,"he":0.732,"mu":0.013,"li":null,"cva":[7,10,0,9],"cvb":[5,14,3,11],"sw":1,"cons":1,"lo":0.186,"p12a":8.27,"p12b":7.72,"p3a":4.11,"p3b":3.42,"nga":0.0,"ngb":0.0,"wa":0.0001,"wb":0.0001,"dsa":0.23,"dsb":0.392,"ns":8},{"g":"CACNA1C","c":"chr12","s":"+","a":"2597230-2597289","b":"2597437-2597496","la":60,"lb":60,"aa":"MANE Select","ba":"outside MANE","pid":0.65,"br":0.263,"he":0.975,"mu":0.952,"li":null,"cva":[1,11,4,3],"cvb":[0,7,0,2],"sw":1,"cons":1,"lo":0.186,"p12a":6.61,"p12b":7.54,"p3a":2.8,"p3b":2.95,"nga":0.0,"ngb":0.0,"wa":0.0001,"wb":0.0001,"dsa":0.785,"dsb":0.245,"ns":8},{"g":"SLC25A3","c":"chr12","s":"+","a":"98595433-98595557","b":"98595727-98595848","la":125,"lb":122,"aa":"MANE Plus Clinical","ba":"MANE Select","pid":0.68,"br":0.004,"he":0.842,"mu":0.957,"li":0.003,"cva":[3,7,1,5],"cvb":[0,0,0,2],"sw":1,"cons":1,"lo":0.532,"p12a":7.43,"p12b":7.72,"p3a":2.4,"p3b":2.33,"nga":0.2065,"ngb":0.2538,"wa":0.2241,"wb":0.1938,"dsa":0.292,"dsb":0.486,"ns":9},{"g":"RBMS2","c":"chr12","s":"+","a":"56571698-56571855","b":"56580278-56580375","la":158,"lb":98,"aa":"MANE Select","ba":"outside MANE","pid":0.23,"br":0.897,"he":0.891,"mu":0.892,"li":0.886,"cva":[0,6,0,0],"cvb":[0,0,0,0],"sw":0,"cons":0},{"g":"C2CD5","c":"chr12","s":"-","a":"22517986-22518137","b":"22519115-22519239","la":152,"lb":125,"aa":"MANE Select","ba":"outside MANE","pid":0.26,"br":0.677,"he":0.985,"mu":0.831,"li":0.99,"cva":[0,4,0,0],"cvb":[0,0,0,0],"sw":0,"cons":1,"lo":0.755,"p12a":7.27,"p12b":7.49,"p3a":4.49,"p3b":4.62,"nga":0.0,"ngb":0.0,"wa":0.0001,"wb":0.0001,"dsa":0.129,"dsb":0.097,"ns":9},{"g":"KLRC2","c":"chr12","s":"-","a":"10434486-10434530","b":"10434995-10435039","la":45,"lb":45,"aa":"MANE Select","ba":"outside MANE","pid":0.93,"br":0.906,"he":null,"mu":null,"li":null,"cva":[0,0,0,2],"cvb":[0,0,0,0],"sw":0,"cons":0},{"g":"SRGAP1","c":"chr12","s":"+","a":"64091276-64091378","b":"64091893-64091926","la":103,"lb":34,"aa":"MANE Select","ba":"outside MANE","pid":0.15,"br":0.082,"he":0.341,"mu":null,"li":null,"cva":[0,4,0,2],"cvb":[0,0,0,0],"sw":0,"cons":1,"lo":0.47,"p12a":5.36,"p12b":6.86,"p3a":3.01,"p3b":2.47,"nga":0.1962,"ngb":0.07,"wa":0.2027,"wb":0.0694,"dsa":0.285,"dsb":1.464,"ns":9},{"g":"SCN8A","c":"chr12","s":"+","a":"51688758-51688849","b":"51689005-51689096","la":92,"lb":92,"aa":"MANE Plus Clinical","ba":"MANE Select","pid":0.93,"br":0.166,"he":null,"mu":null,"li":null,"cva":[14,11,4,4],"cvb":[11,19,3,14],"sw":0,"cons":1,"lo":0.189,"p12a":8.26,"p12b":8.4,"p3a":4.96,"p3b":4.89,"nga":0.0,"ngb":0.0,"wa":0.0001,"wb":0.0001,"dsa":0.252,"dsb":0.031,"ns":9},{"g":"PUS1","c":"chr12","s":"+","a":"131932722-131932833","b":"131939173-131939275","la":112,"lb":103,"aa":"outside MANE","ba":"MANE Select","pid":0.16,"br":0.11,"he":0.142,"mu":0.094,"li":0.131,"cva":[0,0,0,0],"cvb":[14,15,1,24],"sw":0,"cons":0},{"g":"DOCK9","c":"chr13","s":"-","a":"98845329-98845372","b":"98845924-98846060","la":44,"lb":137,"aa":"outside MANE","ba":"MANE Select","pid":0.18,"br":0.448,"he":0.718,"mu":0.623,"li":0.282,"cva":[0,0,0,0],"cvb":[0,2,0,0],"sw":0,"cons":1,"lo":0.425,"p12a":7.41,"p12b":6.87,"p3a":4.91,"p3b":4.86,"nga":0.0,"ngb":0.2751,"wa":0.0001,"wb":0.3569,"dsa":0.202,"dsb":0.34,"ns":9},{"g":"WASF3","c":"chr13","s":"+","a":"26676549-26676724","b":"26680035-26680201","la":176,"lb":167,"aa":"MANE Select","ba":"outside MANE","pid":0.28,"br":0.35,"he":0.14,"mu":0.556,"li":0.489,"cva":[0,3,0,0],"cvb":[0,0,0,0],"sw":0,"cons":1,"lo":0.36,"p12a":7.14,"p12b":4.23,"p3a":3.12,"p3b":2.16,"nga":0.0461,"ngb":0.2971,"wa":0.0645,"wb":0.2466,"dsa":0.877,"dsb":1.77,"ns":7},{"g":"GPATCH2L","c":"chr14","s":"+","a":"76177892-76177931","b":"76177988-76178042","la":40,"lb":55,"aa":"outside MANE","ba":"MANE Select","pid":0.11,"br":0.159,"he":0.423,"mu":0.449,"li":0.062,"cva":[0,0,0,1],"cvb":[0,0,0,0],"sw":0,"cons":1,"lo":0.768,"p12a":4.07,"p12b":2.07,"p3a":1.49,"p3b":1.69,"nga":0.0784,"ngb":0.5354,"wa":0.1014,"wb":0.4163,"dsa":0.695,"dsb":1.791,"ns":8},{"g":"SLC8A3","c":"chr14","s":"-","a":"70060836-70060939","b":"70063823-70063929","la":104,"lb":107,"aa":"MANE Select","ba":"outside MANE","pid":0.34,"br":0.989,"he":null,"mu":0.685,"li":null,"cva":[0,4,0,0],"cvb":[0,0,0,0],"sw":0,"cons":1,"lo":0.794,"p12a":5.03,"p12b":6.2,"p3a":3.27,"p3b":4.52,"nga":0.2816,"ngb":0.2648,"wa":0.6523,"wb":1.1906,"dsa":0.13,"dsb":0.11,"ns":9},{"g":"ADAM10","c":"chr15","s":"-","a":"58682196-58682314","b":"58698280-58698404","la":119,"lb":125,"aa":"MANE Select","ba":"outside MANE","pid":0.17,"br":0.983,"he":0.981,"mu":0.977,"li":0.973,"cva":[0,6,0,1],"cvb":[0,0,0,0],"sw":0,"cons":0},{"g":"TPM1","c":"chr15","s":"+","a":"63043706-63043831","b":"63044027-63044152","la":126,"lb":126,"aa":"outside MANE","ba":"MANE Select","pid":0.36,"br":0.257,"he":0.054,"mu":0.006,"li":0.323,"cva":[0,10,2,18],"cvb":[7,57,5,25],"sw":0,"cons":1,"lo":0.757,"p12a":6.15,"p12b":7.88,"p3a":2.28,"p3b":3.06,"nga":0.2017,"ngb":0.0073,"wa":0.0305,"wb":0.0153,"dsa":3.785,"dsb":0.706,"ns":9},{"g":"TPM1","c":"chr15","s":"+","a":"63061198-63061273","b":"63061713-63061788","la":76,"lb":76,"aa":"outside MANE","ba":"MANE Select","pid":0.44,"br":0.212,"he":0.004,"mu":0.004,"li":0.672,"cva":[0,3,2,6],"cvb":[4,35,5,15],"sw":0,"cons":1,"lo":0.757,"p12a":5.93,"p12b":8.39,"p3a":3.64,"p3b":5.31,"nga":0.0,"ngb":0.0,"wa":0.0001,"wb":0.0001,"dsa":0.074,"dsb":0.379,"ns":9},{"g":"TMEM87A","c":"chr15","s":"-","a":"42231192-42231260","b":"42231844-42231915","la":69,"lb":72,"aa":"MANE Select","ba":"outside MANE","pid":0.17,"br":0.979,"he":0.927,"mu":0.931,"li":0.64,"cva":[0,1,0,0],"cvb":[0,0,0,0],"sw":0,"cons":1,"lo":0.694,"p12a":7.33,"p12b":4.66,"p3a":4.48,"p3b":1.88,"nga":0.0683,"ngb":0.5021,"wa":0.0001,"wb":0.9476,"dsa":0.359,"dsb":0.303,"ns":9},{"g":"CYFIP1","c":"chr15","s":"-","a":"22916477-22916630","b":"22916882-22917029","la":154,"lb":148,"aa":"MANE Select","ba":"outside MANE","pid":0.43,"br":0.987,"he":0.998,"mu":0.998,"li":0.992,"cva":[0,8,0,0],"cvb":[0,0,0,1],"sw":0,"cons":1,"lo":0.44,"p12a":7.43,"p12b":4.52,"p3a":2.76,"p3b":3.18,"nga":0.0,"ngb":0.1985,"wa":0.0001,"wb":0.088,"dsa":0.299,"dsb":0.65,"ns":7},{"g":"PKM","c":"chr15","s":"-","a":"72202454-72202620","b":"72203022-72203188","la":167,"lb":167,"aa":"MANE Select","ba":"outside MANE","pid":0.64,"br":0.373,"he":0.354,"mu":0.047,"li":0.912,"cva":[0,7,0,1],"cvb":[0,0,0,0],"sw":0,"cons":1,"lo":0.515,"p12a":6.98,"p12b":6.46,"p3a":2.0,"p3b":2.14,"nga":0.0576,"ngb":0.1829,"wa":0.0133,"wb":0.2735,"dsa":1.201,"dsb":0.454,"ns":9},{"g":"MEF2A","c":"chr15","s":"+","a":"99671323-99671454","b":"99671520-99671654","la":132,"lb":135,"aa":"MANE Select","ba":"outside MANE","pid":0.33,"br":0.836,"he":0.826,"mu":0.755,"li":0.865,"cva":[0,0,0,0],"cvb":[0,0,0,1],"sw":0,"cons":1,"lo":0.762,"p12a":6.54,"p12b":7.72,"p3a":3.45,"p3b":3.9,"nga":0.0,"ngb":0.0,"wa":0.0001,"wb":0.0001,"dsa":0.303,"dsb":0.797,"ns":9},{"g":"MEF2A","c":"chr15","s":"+","a":"99671323-99671454","b":"99671520-99671657","la":132,"lb":138,"aa":"MANE Select","ba":"outside MANE","pid":0.33,"br":0.739,"he":0.728,"mu":0.655,"li":0.716,"cva":[0,0,0,0],"cvb":[0,0,0,1],"sw":0,"cons":1,"lo":0.762,"p12a":6.54,"p12b":7.68,"p3a":3.45,"p3b":3.91,"nga":0.0,"ngb":0.0,"wa":0.0001,"wb":0.0001,"dsa":0.303,"dsb":0.68,"ns":9},{"g":"MEF2A","c":"chr15","s":"+","a":"99671323-99671454","b":"99671520-99671669","la":132,"lb":150,"aa":"MANE Select","ba":"outside MANE","pid":0.32,"br":0.823,"he":0.814,"mu":0.745,"li":0.843,"cva":[0,0,0,0],"cvb":[0,0,0,1],"sw":0,"cons":1,"lo":0.762,"p12a":6.54,"p12b":7.62,"p3a":3.45,"p3b":3.93,"nga":0.0,"ngb":0.5425,"wa":0.0001,"wb":0.1966,"dsa":0.303,"dsb":0.601,"ns":9},{"g":"TCF12","c":"chr15","s":"+","a":"57063750-57063823","b":"57072653-57072714","la":74,"lb":62,"aa":"MANE Select","ba":"outside MANE","pid":0.17,"br":0.966,"he":0.971,"mu":0.971,"li":0.962,"cva":[3,5,0,0],"cvb":[0,0,0,1],"sw":0,"cons":1,"lo":0.609,"p12a":4.58,"p12b":2.92,"p3a":1.31,"p3b":2.99,"nga":0.1021,"ngb":0.2744,"wa":0.0414,"wb":0.2779,"dsa":1.796,"dsb":0.318,"ns":8},{"g":"RYR3","c":"chr15","s":"+","a":"33815834-33815933","b":"33816862-33816958","la":100,"lb":97,"aa":"outside MANE","ba":"MANE Select","pid":0.3,"br":0.684,"he":null,"mu":0.029,"li":null,"cva":[0,0,0,0],"cvb":[0,10,1,1],"sw":0,"cons":0},{"g":"MTHFSD","c":"chr16","s":"-","a":"86552033-86552146","b":"86552179-86552292","la":114,"lb":114,"aa":"MANE Select","ba":"outside MANE","pid":0.45,"br":0.609,"he":0.538,"mu":0.652,"li":0.516,"cva":[0,7,0,0],"cvb":[0,0,0,0],"sw":0,"cons":1,"lo":1.587,"p12a":4.22,"p12b":4.05,"p3a":0.39,"p3b":0.2,"nga":0.2346,"ngb":0.2426,"wa":0.2696,"wb":0.2746,"dsa":1.466,"dsb":2.378,"ns":8},{"g":"PHKB","c":"chr16","s":"+","a":"47664885-47664975","b":"47665942-47666032","la":91,"lb":91,"aa":"MANE Select","ba":"outside MANE","pid":0.47,"br":0.009,"he":0.113,"mu":0.794,"li":0.004,"cva":[3,14,0,9],"cvb":[4,4,2,13],"sw":1,"cons":1,"lo":0.792,"p12a":6.36,"p12b":7.4,"p3a":2.75,"p3b":3.62,"nga":0.017,"ngb":0.2339,"wa":0.0289,"wb":0.2274,"dsa":0.562,"dsb":0.145,"ns":8},{"g":"FLYWCH1","c":"chr16","s":"+","a":"2934615-2934667","b":"2934745-2934800","la":53,"lb":56,"aa":"outside MANE","ba":"outside MANE","pid":0.11,"br":0.904,"he":0.868,"mu":0.75,"li":null,"cva":[0,0,0,0],"cvb":[0,0,0,0],"sw":0,"cons":0},{"g":"FLYWCH1","c":"chr16","s":"+","a":"2936332-2936425","b":"2936673-2936877","la":94,"lb":205,"aa":"outside MANE","ba":"outside MANE","pid":0.24,"br":0.444,"he":0.484,"mu":0.683,"li":0.271,"cva":[0,0,0,0],"cvb":[0,0,0,0],"sw":0,"cons":0},{"g":"RBFOX1","c":"chr16","s":"+","a":"7664929-7664968","b":"7671557-7671599","la":40,"lb":43,"aa":"MANE Select","ba":"MANE Plus Clinical","pid":0.43,"br":0.97,"he":0.071,"mu":0.068,"li":null,"cva":[0,0,0,1],"cvb":[0,7,0,2],"sw":1,"cons":1,"lo":0.311,"p12a":7.57,"p12b":4.94,"p3a":5.48,"p3b":3.49,"nga":0.0,"ngb":0.0,"wa":1.0579,"wb":0.0001,"dsa":0.0,"dsb":1.486,"ns":8},{"g":"MEFV","c":"chr16","s":"-","a":"3251957-3252049","b":"3254158-3254790","la":93,"lb":633,"aa":"outside MANE","ba":"MANE Select","pid":0.11,"br":null,"he":0.025,"mu":null,"li":0.013,"cva":[0,1,0,0],"cvb":[7,164,85,130],"sw":0,"cons":0},{"g":"CACNB1","c":"chr17","s":"-","a":"39185131-39185150","b":"39185950-39186104","la":20,"lb":155,"aa":"MANE Select","ba":"outside MANE","pid":0.06,"br":0.95,"he":0.016,"mu":0.005,"li":null,"cva":[0,0,0,0],"cvb":[0,0,0,1],"sw":1,"cons":1,"lo":0.556,"p12a":7.64,"p12b":4.59,"p3a":2.11,"p3b":1.6,"nga":0.0,"ngb":0.0875,"wa":0.0001,"wb":0.0909,"dsa":0.054,"dsb":1.226,"ns":8},{"g":"SLC38A12","c":"chr17","s":"+","a":"74777578-74777738","b":"74785482-74785603","la":161,"lb":122,"aa":"outside MANE","ba":"MANE Select","pid":0.25,"br":0.016,"he":0.014,"mu":0.016,"li":0.023,"cva":[0,0,0,0],"cvb":[0,6,0,0],"sw":0,"cons":1,"lo":null,"p12a":-0.22,"p12b":7.21,"p3a":-0.3,"p3b":1.0,"nga":null,"ngb":null},{"g":"RELCH","c":"chr18","s":"+","a":"62279774-62279856","b":"62280360-62280442","la":83,"lb":83,"aa":"MANE Select","ba":"outside MANE","pid":0.63,"br":0.915,"he":0.907,"mu":0.934,"li":0.59,"cva":[0,0,0,0],"cvb":[0,4,0,0],"sw":0,"cons":1,"lo":0.37,"p12a":7.99,"p12b":7.53,"p3a":5.43,"p3b":5.0,"nga":0.0,"ngb":0.122,"wa":0.0001,"wb":0.2021,"dsa":0.135,"dsb":0.088,"ns":9},{"g":"ACTN4","c":"chr19","s":"+","a":"38710257-38710342","b":"38711276-38711361","la":86,"lb":86,"aa":"MANE Select","ba":"outside MANE","pid":0.89,"br":0.306,"he":0.901,"mu":0.912,"li":0.972,"cva":[6,9,1,5],"cvb":[0,1,0,3],"sw":0,"cons":0},{"g":"ACTN4","c":"chr19","s":"+","a":"38727946-38728026","b":"38728316-38728381","la":81,"lb":66,"aa":"MANE Select","ba":"outside MANE","pid":0.3,"br":0.637,"he":0.89,"mu":0.924,"li":0.978,"cva":[0,6,0,7],"cvb":[0,0,0,0],"sw":0,"cons":1,"lo":0.238,"p12a":6.87,"p12b":4.79,"p3a":2.1,"p3b":2.18,"nga":0.0091,"ngb":0.0588,"wa":0.0075,"wb":0.0567,"dsa":1.876,"dsb":0.338,"ns":9},{"g":"CYP4F3","c":"chr19","s":"+","a":"15643907-15644051","b":"15645719-15645863","la":145,"lb":145,"aa":"outside MANE","ba":"MANE Select","pid":0.31,"br":null,"he":null,"mu":null,"li":0.973,"cva":[0,5,0,2],"cvb":[0,1,0,0],"sw":0,"cons":1,"lo":1.134,"p12a":0.6,"p12b":1.68,"p3a":-0.49,"p3b":0.01,"nga":null,"ngb":null},{"g":"CYP2B6","c":"chr19","s":"+","a":"41012674-41012815","b":"41012973-41013030","la":142,"lb":58,"aa":"MANE Select","ba":"outside MANE","pid":0.21,"br":null,"he":null,"mu":null,"li":0.935,"cva":[0,5,0,3],"cvb":[0,0,0,0],"sw":0,"cons":0},{"g":"DOCK6","c":"chr19","s":"-","a":"11229298-11229390","b":"11232185-11232289","la":93,"lb":105,"aa":"outside MANE","ba":"outside MANE","pid":null,"br":0.162,"he":0.097,"mu":0.127,"li":0.324,"cva":[0,0,0,0],"cvb":[0,0,0,0],"sw":0,"cons":0},{"g":"TCF3","c":"chr19","s":"-","a":"1612207-1612430","b":"1615285-1615520","la":224,"lb":236,"aa":"outside MANE","ba":"MANE Select","pid":0.71,"br":0.442,"he":0.497,"mu":0.333,"li":0.436,"cva":[3,30,4,42],"cvb":[1,40,1,26],"sw":0,"cons":1,"lo":1.239,"p12a":7.02,"p12b":6.62,"p3a":2.97,"p3b":1.97,"nga":0.0983,"ngb":0.0337,"wa":0.0258,"wb":0.0179,"dsa":1.436,"dsb":1.7,"ns":9},{"g":"TCF3","c":"chr19","s":"-","a":"1612207-1612433","b":"1615285-1615520","la":227,"lb":236,"aa":"MANE Plus Clinical","ba":"MANE Select","pid":0.71,"br":0.483,"he":0.534,"mu":0.378,"li":0.477,"cva":[3,30,4,43],"cvb":[1,40,1,26],"sw":0,"cons":1,"lo":1.239,"p12a":7.0,"p12b":6.62,"p3a":2.99,"p3b":1.97,"nga":0.0973,"ngb":0.0337,"wa":0.0276,"wb":0.0179,"dsa":1.335,"dsb":1.7,"ns":9},{"g":"DNM2","c":"chr19","s":"+","a":"10796061-10796199","b":"10797380-10797518","la":139,"lb":139,"aa":"outside MANE","ba":"MANE Select","pid":0.76,"br":0.179,"he":0.387,"mu":0.471,"li":0.833,"cva":[0,25,3,23],"cvb":[1,5,0,5],"sw":0,"cons":1,"lo":0.239,"p12a":7.18,"p12b":6.57,"p3a":2.56,"p3b":2.13,"nga":0.0166,"ngb":0.02,"wa":0.0151,"wb":0.0264,"dsa":0.655,"dsb":0.775,"ns":9},{"g":"CACNA1A","c":"chr19","s":"-","a":"13227431-13227527","b":"13228699-13228795","la":97,"lb":97,"aa":"MANE Select","ba":"MANE Plus Clinical","pid":0.72,"br":0.669,"he":null,"mu":null,"li":null,"cva":[2,6,0,2],"cvb":[12,33,4,5],"sw":0,"cons":1,"lo":0.331,"p12a":6.65,"p12b":7.08,"p3a":1.76,"p3b":2.78,"nga":0.2324,"ngb":0.0,"wa":0.1614,"wb":0.0001,"dsa":0.589,"dsb":1.037,"ns":8},{"g":"TTLL9","c":"chr20","s":"+","a":"31925873-31925960","b":"31926049-31926091","la":88,"lb":43,"aa":"outside MANE","ba":"MANE Select","pid":0.17,"br":0.981,"he":null,"mu":null,"li":null,"cva":[0,0,0,0],"cvb":[0,1,0,0],"sw":0,"cons":1,"lo":0.924,"p12a":5.68,"p12b":-0.23,"p3a":0.53,"p3b":-0.17,"nga":null,"ngb":null},{"g":"MCM8","c":"chr20","s":"+","a":"5972007-5972037","b":"5972576-5972726","la":31,"lb":151,"aa":"MANE Select","ba":"outside MANE","pid":0.14,"br":0.907,"he":0.94,"mu":0.926,"li":0.938,"cva":[0,0,0,1],"cvb":[0,1,0,0],"sw":0,"cons":0},{"g":"SNAP25","c":"chr20","s":"+","a":"10292882-10292999","b":"10293161-10293278","la":118,"lb":118,"aa":"outside MANE","ba":"MANE Select","pid":0.76,"br":0.139,"he":0.287,"mu":0.181,"li":0.326,"cva":[1,6,0,2],"cvb":[4,10,1,6],"sw":0,"cons":1,"lo":0.29,"p12a":8.46,"p12b":8.58,"p3a":6.75,"p3b":6.57,"nga":0.0,"ngb":0.0,"wa":0.0001,"wb":0.0001,"dsa":0.287,"dsb":0.047,"ns":9},{"g":"EMID1","c":"chr22","s":"+","a":"29254203-29254287","b":"29255271-29255361","la":85,"lb":91,"aa":"MANE Select","ba":"outside MANE","pid":0.37,"br":0.767,"he":0.653,"mu":0.649,"li":0.65,"cva":[0,1,0,0],"cvb":[0,0,0,0],"sw":0,"cons":1,"lo":0.994,"p12a":7.25,"p12b":5.68,"p3a":3.99,"p3b":3.65,"nga":0.0,"ngb":0.0522,"wa":0.0001,"wb":0.0707,"dsa":0.062,"dsb":0.22,"ns":9},{"g":"GLRA2","c":"chrX","s":"+","a":"14574333-14574400","b":"14574492-14574559","la":68,"lb":68,"aa":"MANE Select","ba":"outside MANE","pid":0.91,"br":0.829,"he":null,"mu":null,"li":null,"cva":[0,3,0,0],"cvb":[0,3,0,0],"sw":0,"cons":0},{"g":"GRIA3","c":"chrX","s":"+","a":"123465674-123465788","b":"123480063-123480177","la":115,"lb":115,"aa":"MANE Plus Clinical","ba":"MANE Select","pid":0.76,"br":0.216,"he":0.063,"mu":null,"li":null,"cva":[3,15,0,6],"cvb":[3,0,2,3],"sw":0,"cons":0},{"g":"AIFM1","c":"chrX","s":"-","a":"130155156-130155286","b":"130156461-130156603","la":131,"lb":143,"aa":"outside MANE","ba":"MANE Select","pid":0.53,"br":0.22,"he":0.01,"mu":0.136,"li":0.002,"cva":[0,3,0,2],"cvb":[1,21,3,4],"sw":0,"cons":0},{"g":"DLG3","c":"chrX","s":"+","a":"70493376-70493475","b":"70495408-70495453","la":100,"lb":46,"aa":"outside MANE","ba":"MANE Select","pid":0.15,"br":0.266,"he":0.873,"mu":0.894,"li":0.993,"cva":[0,2,0,1],"cvb":[1,3,0,3],"sw":1,"cons":0}]</script>
+<script>
+(function () {
+  "use strict";
+  var PAIRS = JSON.parse(document.getElementById("pairs-data").textContent);
+  var state = { q: "", filter: "all", sortKey: "g", sortDir: 1, expanded: {} };
+  var tbody = document.getElementById("tbody");
+  var countEl = document.getElementById("count");
+  var qEl = document.getElementById("q");
+  var chipEls = Array.prototype.slice.call(document.querySelectorAll(".chip"));
+  var headEls = Array.prototype.slice.call(document.querySelectorAll("th[data-sort]"));
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function pct(v) {
+    if (v === null || v === undefined) return "—";
+    if (v > 0 && v < 0.001) return "<0.1%";
+    return (v * 100).toFixed(1) + "%";
+  }
+  function fmt(v, nd) { return (v === null || v === undefined) ? "—" : v.toFixed(nd); }
+  function fmtW(v) {
+    if (v === null || v === undefined) return "—";
+    if (v === 0) return "0";
+    if (v < 0.01) return v.toFixed(4);
+    return v.toFixed(2);
+  }
+  function phyloDiff(p) {
+    return (p.p12a === null || p.p12a === undefined || p.p12b === null || p.p12b === undefined) ? null : (p.p12a - p.p12b);
+  }
+  function clinvarSum(p) { return p.cva[0] + p.cvb[0]; }
+  function mainTwin(v) {
+    if (v === null || v === undefined) return "not measured";
+    if (v >= 0.7) return "A";
+    if (v <= 0.3) return "B";
+    return "mixed";
+  }
+  function matchFilter(p) {
+    switch (state.filter) {
+      case "cons": return p.cons === 1;
+      case "brainA": return p.br !== null && p.br !== undefined && p.br >= 0.7;
+      case "brainB": return p.br !== null && p.br !== undefined && p.br <= 0.3;
+      case "switch": return p.sw === 1;
+      case "clinvar": return clinvarSum(p) > 0;
+      default: return true;
+    }
+  }
+  function matchQuery(p) {
+    if (!state.q) return true;
+    var needle = state.q.toLowerCase();
+    return [p.g, p.c, p.a, p.b, p.aa, p.ba, p.s].join(" ").toLowerCase().indexOf(needle) !== -1;
+  }
+  var sortVal = {
+    g: function (p) { return p.g.toLowerCase(); },
+    br: function (p) { return p.br; },
+    he: function (p) { return p.he; },
+    mu: function (p) { return p.mu; },
+    phylo: function (p) { return phyloDiff(p); },
+    omega: function (p) { return (p.wa === null || p.wa === undefined) ? null : p.wa; },
+    cv: function (p) { return clinvarSum(p); }
+  };
+  function sortPairs(list) {
+    var f = sortVal[state.sortKey] || sortVal.g;
+    return list.slice().sort(function (a, b) {
+      var x = f(a), y = f(b);
+      if (x === null || x === undefined) { if (y === null || y === undefined) return a._i - b._i; return 1; }
+      if (y === null || y === undefined) return -1;
+      if (typeof x === "string") {
+        var c = x.localeCompare(y);
+        return c !== 0 ? c * state.sortDir : a._i - b._i;
+      }
+      if (x === y) return a._i - b._i;
+      return (x < y ? -1 : 1) * state.sortDir;
+    });
+  }
+
+  function annBadge(a) {
+    var cls = a === "MANE Select" ? "mane" : (a === "MANE Plus Clinical" ? "plus" : "out");
+    return '<span class="ann ' + cls + '">' + esc(a) + "</span>";
+  }
+  function shareBar(v) {
+    if (v === null || v === undefined) return '<span class="muted">—</span>';
+    var w = Math.max(0, Math.min(1, v)) * 100;
+    return '<span class="share" title="Twin A ' + pct(v) + " · Twin B " + pct(1 - v) + '"><span class="bar"><i style="width:' + w.toFixed(1) + '%"></i></span><span class="val">' + pct(v) + "</span></span>";
+  }
+  function deltaCell(p) {
+    var d = phyloDiff(p);
+    if (d === null || d === undefined) return '<span class="muted">—</span>';
+    var s = (d > 0 ? "+" : (d < 0 ? "−" : "±")) + Math.abs(d).toFixed(2);
+    return '<span class="' + (d > 0 ? "delta-up" : (d < 0 ? "delta-down" : "muted")) + '" title="Twin A ' + fmt(p.p12a, 2) + " · Twin B " + fmt(p.p12b, 2) + '">' + s + "</span>";
+  }
+  function buildRow(p) {
+    var idx = p._i;
+    var isOpen = !!state.expanded[idx];
+    var cvTotal = clinvarSum(p);
+    var cvHtml = cvTotal > 0
+      ? '<span class="cv-hit">' + p.cva[0] + " / " + p.cvb[0] + "</span>"
+      : '<span class="muted">' + p.cva[0] + " / " + p.cvb[0] + "</span>";
+    var omega = (p.wa === null || p.wa === undefined) ? '<span class="muted">—</span>'
+      : '<span class="mono">' + fmtW(p.wa) + " / " + fmtW(p.wb) + "</span>";
+    var html = '<tr class="pair-row' + (isOpen ? " expanded" : "") + '" data-i="' + idx + '" tabindex="0" aria-expanded="' + (isOpen ? "true" : "false") + '">' +
+      '<td><div class="gene-cell"><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><span class="gene-name">' + esc(p.g) + '</span><span class="gene-sub">' + esc(p.c) + " · " + esc(p.s) + (p.cons ? "" : " · no cons.") + "</span>" + (p.sw ? '<span class="flag">tissue switch</span>' : "") + "</div></div></td>" +
+      "<td><span class=\"twin-coord\">" + esc(p.a) + '</span><div class="twin-meta"><span class="len">' + p.la + " nt</span>" + annBadge(p.aa) + "</div></td>" +
+      "<td><span class=\"twin-coord\">" + esc(p.b) + '</span><div class="twin-meta"><span class="len">' + p.lb + " nt</span>" + annBadge(p.ba) + "</div></td>" +
+      "<td>" + shareBar(p.br) + "</td>" +
+      "<td>" + shareBar(p.he) + "</td>" +
+      "<td>" + shareBar(p.mu) + "</td>" +
+      "<td>" + deltaCell(p) + "</td>" +
+      "<td>" + omega + "</td>" +
+      "<td>" + cvHtml + "</td></tr>";
+    if (isOpen) html += detailRow(p);
+    return html;
+  }
+  function useRow(label, v) {
+    if (v === null || v === undefined) return '<div class="u-row"><span>' + label + '</span><span class="track"></span><span class="val muted">—</span></div>';
+    var w = Math.max(0, Math.min(1, v)) * 100;
+    return '<div class="u-row"><span>' + label + '</span><span class="track"><i style="width:' + w.toFixed(1) + '%"></i></span><span class="val">' + pct(v) + "</span></div>";
+  }
+  function detailRow(p) {
+    var useBlock = '<div><h4>Tissue use · GTEx v10 junction share (twin A)</h4>' +
+      useRow("Brain", p.br) + useRow("Heart", p.he) + useRow("Skeletal m.", p.mu) + useRow("Liver", p.li) +
+      '<p class="foot">Main twin in brain: <b>' + mainTwin(p.br) + "</b>. Protein identity between twins: <b>" + (p.pid === null ? "—" : Math.round(p.pid * 100) + "%") + "</b>.</p></div>";
+
+    var consBlock;
+    if (p.cons) {
+      consBlock = '<div><h4>Conservation · phyloP100way</h4><dl class="kv">' +
+        "<dt>Codon 1–2 · twin A</dt><dd>" + fmt(p.p12a, 2) + "</dd>" +
+        "<dt>Codon 1–2 · twin B</dt><dd>" + fmt(p.p12b, 2) + "</dd>" +
+        "<dt>Difference (A − B)</dt><dd>" + (phyloDiff(p) === null ? "—" : (phyloDiff(p) > 0 ? "+" : "") + phyloDiff(p).toFixed(2)) + "</dd>" +
+        "<dt>Codon 3 · A / B</dt><dd>" + fmt(p.p3a, 2) + " / " + fmt(p.p3b, 2) + "</dd>" +
+        "<dt>LOEUF (gnomAD)</dt><dd>" + fmt(p.lo, 3) + "</dd>" +
+        "<dt>Nei-Gojobori dN/dS A / B</dt><dd>" + fmt(p.nga, 3) + " / " + fmt(p.ngb, 3) + "</dd>" +
+        '</dl><p class="foot">phyloP means at codon positions 1–2 (and 3), first base and last three bases excluded.</p></div>';
+    } else {
+      consBlock = '<div><h4>Conservation · phyloP100way</h4><p class="foot">Not in the 99-pair conservation table (no usable brain share or variant set).</p></div>';
+    }
+
+    var divBlock;
+    if (p.wa !== null && p.wa !== undefined) {
+      divBlock = '<div><h4>Divergence · codeml M0 (PAML 4.10.10)</h4><dl class="kv">' +
+        "<dt>ω (dN/dS) · twin A</dt><dd>" + fmtW(p.wa) + "</dd>" +
+        "<dt>ω (dN/dS) · twin B</dt><dd>" + fmtW(p.wb) + "</dd>" +
+        "<dt>dS · twin A / B</dt><dd>" + fmt(p.dsa, 2) + " / " + fmt(p.dsb, 2) + "</dd>" +
+        "<dt>Other mammals with both twins</dt><dd>" + p.ns + "</dd>" +
+        '</dl><p class="foot">One dN/dS value per exon over the fixed mammalian tree, F3x4 codon frequencies; pairs with tree-wide dS &gt; 10 or fewer than three species left out.</p></div>';
+    } else {
+      divBlock = '<div><h4>Divergence · codeml M0</h4><p class="foot">Not shown: tree-wide dS above 10 or fewer than three species besides human' + (p.cons ? "" : " (or pair not in the conservation table)") + ".</p></div>";
+    }
+
+    var cvBlock = '<div><h4>ClinVar variants &amp; annotation</h4><table class="cv-table"><thead><tr><th></th><th>Twin A</th><th>Twin B</th></tr></thead><tbody>' +
+      "<tr><td>Annotation</td><td>" + esc(p.aa) + "</td><td>" + esc(p.ba) + "</td></tr>" +
+      "<tr><td>Length (nt)</td><td>" + p.la + "</td><td>" + p.lb + "</td></tr>" +
+      "<tr><td>P / LP</td><td>" + p.cva[0] + "</td><td>" + p.cvb[0] + "</td></tr>" +
+      "<tr><td>VUS</td><td>" + p.cva[1] + "</td><td>" + p.cvb[1] + "</td></tr>" +
+      "<tr><td>Conflicting</td><td>" + p.cva[2] + "</td><td>" + p.cvb[2] + "</td></tr>" +
+      "<tr><td>Benign</td><td>" + p.cva[3] + "</td><td>" + p.cvb[3] + "</td></tr>" +
+      "</tbody></table></div>";
+
+    return '<tr class="detail-row"><td colspan="9"><div class="detail">' + useBlock + consBlock + divBlock + cvBlock + "</div></td></tr>";
+  }
+
+  function render() {
+    var rows = PAIRS.map(function (p, i) { var o = Object.assign({}, p); o._i = i; return o; })
+      .filter(function (p) { return matchFilter(p) && matchQuery(p); });
+    rows = sortPairs(rows);
+    if (rows.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="9" class="empty">No pairs match these filters. Try a different search or press Reset.</td></tr>';
+    } else {
+      tbody.innerHTML = rows.map(buildRow).join("");
+    }
+    countEl.textContent = "Showing " + rows.length + " of " + PAIRS.length + " pairs";
+    headEls.forEach(function (th) {
+      var key = th.getAttribute("data-sort");
+      var arrow = th.querySelector(".arrow");
+      if (key === state.sortKey) {
+        th.classList.add("sorted");
+        th.setAttribute("aria-sort", state.sortDir > 0 ? "ascending" : "descending");
+        if (arrow) arrow.textContent = state.sortDir > 0 ? "▲" : "▼";
+      } else {
+        th.classList.remove("sorted");
+        th.removeAttribute("aria-sort");
+        if (arrow) arrow.textContent = "";
+      }
+    });
+  }
+
+  tbody.addEventListener("click", function (e) {
+    var tr = e.target.closest ? e.target.closest("tr.pair-row") : null;
+    if (!tr) return;
+    var i = tr.getAttribute("data-i");
+    if (state.expanded[i]) delete state.expanded[i]; else state.expanded[i] = true;
+    render();
+    var again = tbody.querySelector('tr.pair-row[data-i="' + i + '"]');
+    if (again) again.focus();
+  });
+  tbody.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var tr = e.target.closest ? e.target.closest("tr.pair-row") : null;
+    if (!tr) return;
+    e.preventDefault();
+    var i = tr.getAttribute("data-i");
+    if (state.expanded[i]) delete state.expanded[i]; else state.expanded[i] = true;
+    render();
+    var again = tbody.querySelector('tr.pair-row[data-i="' + i + '"]');
+    if (again) again.focus();
+  });
+
+  qEl.addEventListener("input", function () { state.q = qEl.value.trim(); render(); });
+
+  chipEls.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      state.filter = btn.getAttribute("data-f");
+      chipEls.forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      render();
+    });
+  });
+
+  headEls.forEach(function (th) {
+    th.addEventListener("click", function () {
+      var key = th.getAttribute("data-sort");
+      if (state.sortKey === key) state.sortDir *= -1;
+      else { state.sortKey = key; state.sortDir = key === "g" ? 1 : -1; }
+      render();
+    });
+  });
+
+  document.getElementById("reset").addEventListener("click", function () {
+    state.q = ""; state.filter = "all"; state.sortKey = "g"; state.sortDir = 1; state.expanded = {};
+    qEl.value = "";
+    chipEls.forEach(function (b) {
+      var on = b.getAttribute("data-f") === "all";
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    render();
+  });
+
+  document.querySelectorAll("[data-copy]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var el = document.getElementById(btn.getAttribute("data-copy"));
+      if (!el) return;
+      var txt = el.textContent;
+      var done = function () {
+        var old = btn.textContent;
+        btn.textContent = "Copied!";
+        btn.classList.add("copied");
+        setTimeout(function () { btn.textContent = old; btn.classList.remove("copied"); }, 1500);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(done, function () { fallbackCopy(txt); done(); });
+      } else { fallbackCopy(txt); done(); }
+    });
+  });
+  function fallbackCopy(txt) {
+    var ta = document.createElement("textarea");
+    ta.value = txt; ta.style.position = "fixed"; ta.style.top = "-1000px";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    ta.remove();
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>

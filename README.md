@@ -1,9 +1,15 @@
 # Data and code: use and constraint of mutually exclusive exons
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25781229-0f7c7c)](https://doi.org/10.5281/zenodo.25781229)
+[![GitHub release](https://img.shields.io/github/v/release/Bluewolf31666/mutually-exclusive-exon-constraint?label=release&color=0f7c7c)](https://github.com/Bluewolf31666/mutually-exclusive-exon-constraint/releases/tag/v1.0.0)
+[![Website](https://img.shields.io/badge/website-bluewolf31666.github.io-0f7c7c)](https://bluewolf31666.github.io/mutually-exclusive-exon-constraint/)
+[![Licenses](https://img.shields.io/badge/licenses-CC%20BY%204.0%20%C2%B7%20CC%20BY--NC%204.0%20%C2%B7%20MIT-5f7384)](LICENSE.md)
+
 Tables and scripts for the paper "Within human genes, the more-used exon of a mutually exclusive pair evolves under stronger constraint".
 
 - Author: Hyeon Ho Choi, Independent researcher, Incheon, Republic of Korea. ORCID [0000-0003-4248-4587](https://orcid.org/0000-0003-4248-4587)
 - DOI: 10.5281/zenodo.25781229. Citation details are in `CITATION.cff`
+- Project website: [bluewolf31666.github.io/mutually-exclusive-exon-constraint](https://bluewolf31666.github.io/mutually-exclusive-exon-constraint/) — overview, an interactive table of the 124 pairs, figures and reproducibility details
 - Related files: main text, Supplementary Information, Supplementary Tables S1-S6
 
 ## Recompute the results
