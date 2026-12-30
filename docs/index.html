@@ -387,6 +387,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:30px 0 36px;colo
   .brand span{display:none}
   .nav-links{flex:1}
 }
+@media(max-width:700px){.repro-grid>*,.card{min-width:0}.table-simple{display:block;overflow-x:auto}.file-list>div{flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -412,7 +413,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:30px 0 36px;colo
   <div class="wrap">
     <p class="eyebrow">Data &amp; code release v1.0.0 · 30 December 2026</p>
     <h1>Within human genes, the <span style="white-space:nowrap">more-used</span> exon of a mutually exclusive pair evolves under stronger constraint</h1>
-    <p class="lede">Two alternative exons share one gene, one promoter and one place in the protein. Across 124 human mutually exclusive exon (MXE) pairs in 112 genes, the twin used more often carries higher conservation scores, a lower ratio of nonsynonymous to synonymous divergence, and fewer missense variants in the human population.</p>
+    <p class="lede">Two alternative exons share one gene, one promoter and one place in the protein. Across 124 human mutually exclusive exon (MXE) pairs in 112 genes, in the 97 pairs that could be compared, the twin used more often carries higher conservation scores, a lower ratio of nonsynonymous to synonymous divergence, and fewer missense variants in the human population.</p>
     <div class="pills">
       <a class="pill" href="https://doi.org/10.5281/zenodo.25781229" target="_blank" rel="noopener"><span class="dot"></span>DOI: 10.5281/zenodo.25781229</a>
       <a class="pill" href="https://github.com/Bluewolf31666/mutually-exclusive-exon-constraint/releases/tag/v1.0.0" target="_blank" rel="noopener"><span class="dot soft"></span>GitHub v1.0.0</a>
@@ -595,7 +596,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:30px 0 36px;colo
       <div>
         <h3>PHKB: why the twin matters for interpretation</h3>
         <p><i>PHKB</i> encodes a subunit of phosphorylase kinase; its loss causes glycogen storage disease type IXb, which mainly affects the liver. Exons 26 and 27 are mutually exclusive twins of 91 nucleotides each. Exon 26 is in the MANE Select transcript (NM_000293) and is the muscle form — 79% of junction reads in skeletal muscle, but 0.4% in liver. Exon 27 is the form used in liver and other non-muscle tissues.</p>
-        <p>Three loss-of-function variants in exon 26 are listed in ClinVar as pathogenic or likely pathogenic for the liver disease (Table 2, Figure 4). The classifications have not been shown to be wrong, but tissue use is evidence that should be weighed when variants in such pairs are interpreted. Across all 124 pairs, only <i>PHKB</i> met every criterion of the screen (Table S5).</p>
+        <p>Three loss-of-function variants in exon 26 are listed in ClinVar as pathogenic or likely pathogenic for the liver disease (Table 2, Figure 4). The classifications have not been shown to be wrong, but tissue use is evidence that should be weighed when variants in such pairs are interpreted. Variants in three genes met every criterion of the screen (<i>PHKB</i>, <i>LDB3</i> and <i>SCN8A</i>); on review, only <i>PHKB</i> showed this pattern (Table S5).</p>
         <p class="small">PHKB is an example of tissue use, not evidence for the general trend. Exon 27 has the higher phyloP score (7.40 against 6.36).</p>
       </div>
       <div>
@@ -740,7 +741,7 @@ python code/make_figures.py</span></div>
         <b>A share</b> is the fraction of reads for either twin that carry twin A, from 0 to 1.<br>
         <b>obs</b>/<b>ox</b> are observed and <b>exp</b>/<b>ex</b> expected variant counts. Expected counts are relative: only the ratio between twins has meaning.</p>
         <h3 style="margin-top:16px">Release</h3>
-        <p>Version 1.0.0, released 30 December 2026 with the preprint. DOI <a href="https://doi.org/10.5281/zenodo.25781229" target="_blank" rel="noopener">10.5281/zenodo.25781229</a> · GitHub tag <a href="https://github.com/Bluewolf31666/mutually-exclusive-exon-constraint/releases/tag/v1.0.0" target="_blank" rel="noopener">v1.0.0</a>. The website is built from the same tables by <code>docs/build_pairs.py</code>.</p>
+        <p>Version 1.0.0, released 30 December 2026. DOI <a href="https://doi.org/10.5281/zenodo.25781229" target="_blank" rel="noopener">10.5281/zenodo.25781229</a> · GitHub tag <a href="https://github.com/Bluewolf31666/mutually-exclusive-exon-constraint/releases/tag/v1.0.0" target="_blank" rel="noopener">v1.0.0</a>. The website is built from the same tables by <code>docs/build_pairs.py</code>.</p>
       </div>
     </div>
 
@@ -838,7 +839,7 @@ python code/make_figures.py</span></div>
         <h3>APA</h3>
         <p class="hint">Dataset record, version 1.0.0</p>
         <div class="code"><button class="copy" type="button" data-copy="code-apa">Copy</button><span id="code-apa">Choi, H. H. (2026). Data and code for: Within human genes, the more-used exon of a mutually exclusive pair evolves under stronger constraint (Version 1.0.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25781229</span></div>
-        <p class="hint" style="margin-top:10px">Paper: Choi, H. H. (2026). Within human genes, the more-used exon of a mutually exclusive pair evolves under stronger constraint. Preprint. <a href="https://doi.org/10.5281/zenodo.25781229" target="_blank" rel="noopener">doi:10.5281/zenodo.25781229</a></p>
+        <p class="hint" style="margin-top:10px">Paper: Choi, H. H. (2026). Within human genes, the more-used exon of a mutually exclusive pair evolves under stronger constraint. Preprint in preparation.</p>
         <div class="author-line">
           <span><b>Hyeon Ho Choi</b> · Independent researcher, Incheon, Republic of Korea</span>
           <a href="https://orcid.org/0000-0003-4248-4587" target="_blank" rel="noopener">ORCID 0000-0003-4248-4587</a>
