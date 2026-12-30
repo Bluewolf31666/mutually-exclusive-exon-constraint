@@ -210,7 +210,7 @@ h2{margin:0;font-size:clamp(1.5rem,2.6vw,2rem);letter-spacing:-.02em;line-height
 .tbl-scroll{overflow-x:auto}
 .table-simple{width:100%;border-collapse:collapse;font-size:.86rem;min-width:620px}
 .table-simple th,.table-simple td{padding:10px 12px;border-bottom:1px solid var(--line-2);text-align:left;vertical-align:top}
-.table-simple th{font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;background:#f7fafc;border-bottom:1px solid var(--line)}
+.table-simple th{font-size:.72rem;letter-spacing:.02em;color:var(--muted);font-weight:700;background:#f7fafc;border-bottom:1px solid var(--line)}
 .table-simple td.num,.table-simple th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .table-simple tr:last-child td{border-bottom:0}
 .table-simple tr.hl td{background:#f2faf9}
@@ -236,7 +236,7 @@ h2{margin:0;font-size:clamp(1.5rem,2.6vw,2rem);letter-spacing:-.02em;line-height
 .clinvar h4{margin:0 0 6px;font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
 .clinvar table{width:100%;border-collapse:collapse;font-size:.78rem}
 .clinvar th,.clinvar td{padding:6px 6px;border-bottom:1px solid var(--line-2);text-align:left;vertical-align:top}
-.clinvar th{color:var(--muted);font-weight:650;font-size:.68rem;text-transform:uppercase;letter-spacing:.05em}
+.clinvar th{color:var(--muted);font-weight:650;font-size:.7rem;letter-spacing:.02em}
 .clinvar td.id{font-family:var(--mono);font-size:.74rem;white-space:nowrap}
 .tag-path{color:#9c2b22;font-weight:650}
 
@@ -257,14 +257,14 @@ h2{margin:0;font-size:clamp(1.5rem,2.6vw,2rem);letter-spacing:-.02em;line-height
 .result-line{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 2px 10px;font-size:.8rem;color:var(--muted)}
 .result-line b{color:var(--ink)}
 .table-wrap{overflow-x:auto;border-radius:var(--radius)}
-table.pairs{width:100%;min-width:1020px;border-collapse:collapse;font-size:.83rem}
-table.pairs thead th{background:#f7fafc;border-bottom:1px solid var(--line);text-align:left;padding:10px 11px;font-size:.67rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:750;white-space:nowrap}
+table.pairs{width:100%;min-width:960px;border-collapse:collapse;font-size:.79rem}
+table.pairs thead th{background:#f7fafc;border-bottom:1px solid var(--line);text-align:left;padding:9px 8px;font-size:.72rem;letter-spacing:.01em;color:var(--muted);font-weight:750;white-space:nowrap}
 table.pairs thead th[data-sort]{cursor:pointer;user-select:none}
 table.pairs thead th[data-sort]:hover{color:var(--teal-2)}
 table.pairs thead th.sorted{color:var(--teal-2)}
 .arrow{font-size:.58rem;margin-left:3px;opacity:.55}
 th.sorted .arrow{opacity:1}
-table.pairs td{padding:9px 11px;border-bottom:1px solid var(--line-2);vertical-align:middle}
+table.pairs td{padding:8px 8px;border-bottom:1px solid var(--line-2);vertical-align:middle}
 tr.pair-row{cursor:pointer}
 tr.pair-row:hover{background:#f5fbfa}
 tr.pair-row.expanded{background:#ecf8f7}
@@ -272,20 +272,20 @@ tr.pair-row:focus-visible{outline:2px solid var(--teal);outline-offset:-2px}
 .gene-cell{display:flex;align-items:flex-start;gap:8px}
 .chev{flex:none;width:16px;height:16px;margin-top:2px;color:var(--muted);transition:transform .15s}
 tr.pair-row.expanded .chev{transform:rotate(90deg);color:var(--teal-2)}
-.gene-name{font-weight:750;font-style:italic;font-size:.94rem;letter-spacing:.005em}
-.gene-sub{display:block;font-size:.69rem;color:var(--muted);font-style:normal;font-weight:500;white-space:nowrap}
+.gene-name{font-weight:750;font-style:italic;font-size:.9rem;letter-spacing:.005em}
+.gene-sub{display:block;font-size:.65rem;color:var(--muted);font-style:normal;font-weight:500;white-space:nowrap}
 .flag{display:inline-block;margin-top:3px;font-size:.6rem;font-weight:750;letter-spacing:.04em;text-transform:uppercase;color:var(--amber-2);background:var(--amber-soft);border-radius:5px;padding:1px 5px}
-.twin-coord{display:block;font-family:var(--mono);font-size:.72rem;color:var(--ink-2);white-space:nowrap}
+.twin-coord{display:block;font-family:var(--mono);font-size:.68rem;color:var(--ink-2);white-space:nowrap}
 .twin-meta{display:flex;align-items:center;gap:6px;margin-top:3px;flex-wrap:wrap}
 .len{font-size:.68rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .ann{font-size:.62rem;font-weight:700;padding:1px 6px;border-radius:5px;white-space:nowrap;letter-spacing:.01em}
 .ann.mane{background:var(--teal-soft);color:var(--teal-2)}
 .ann.plus{background:#e8f0fb;color:#1f5fa8}
 .ann.out{background:#eef2f5;color:#64798a}
-.share{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
-.share .bar{display:inline-block;width:68px;height:8px;border-radius:999px;background:#f0cda9;overflow:hidden;flex:none}
+.share{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.share .bar{display:inline-block;width:50px;height:8px;border-radius:999px;background:#f0cda9;overflow:hidden;flex:none}
 .share .bar i{display:block;height:100%;background:var(--teal);border-radius:999px}
-.share .val{font-size:.78rem;font-variant-numeric:tabular-nums;min-width:46px;text-align:right;font-weight:600}
+.share .val{font-size:.74rem;font-variant-numeric:tabular-nums;min-width:40px;text-align:right;font-weight:600}
 .delta-up{color:var(--teal-2);font-weight:700}
 .delta-down{color:var(--amber-2);font-weight:700}
 .cv-hit{font-weight:700;color:#9c2b22}
@@ -293,7 +293,7 @@ tr.pair-row.expanded .chev{transform:rotate(90deg);color:var(--teal-2)}
 .mono{font-family:var(--mono);font-size:.75rem;font-variant-numeric:tabular-nums}
 tr.detail-row td{padding:0;border-bottom:1px solid var(--line)}
 .detail{padding:16px 20px 20px 44px;background:#f8fbfc;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;border-left:3px solid var(--teal)}
-.detail h4{margin:0 0 8px;font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;color:var(--teal-2);font-weight:750}
+.detail h4{margin:0 0 8px;font-size:.74rem;letter-spacing:.02em;color:var(--teal-2);font-weight:750}
 .u-row{display:grid;grid-template-columns:66px 1fr 46px;gap:7px;align-items:center;font-size:.73rem;margin-bottom:5px}
 .u-row .track{height:8px;border-radius:999px;background:#e7edf1;overflow:hidden}
 .u-row .track i{display:block;height:100%;background:var(--teal);border-radius:999px}
@@ -305,7 +305,7 @@ tr.detail-row td{padding:0;border-bottom:1px solid var(--line)}
 .cv-table{width:100%;border-collapse:collapse;font-size:.72rem}
 .cv-table th,.cv-table td{padding:3px 4px;text-align:right;border-bottom:1px solid var(--line-2);font-variant-numeric:tabular-nums}
 .cv-table th:first-child,.cv-table td:first-child{text-align:left;color:var(--muted);font-variant-numeric:normal}
-.cv-table th{font-size:.64rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
+.cv-table th{font-size:.68rem;letter-spacing:.02em;color:var(--muted);font-weight:700}
 .empty{padding:34px 16px;text-align:center;color:var(--muted);font-size:.9rem}
 .legend-note{margin:12px 2px 0;font-size:.76rem;color:var(--muted);line-height:1.55}
 
@@ -337,7 +337,7 @@ details[open] summary{padding-bottom:8px;border-bottom:1px solid var(--line-2)}
 details .file-list{padding-bottom:12px}
 .lic{width:100%;border-collapse:collapse;font-size:.8rem;margin-top:8px}
 .lic th,.lic td{padding:8px 8px;border-bottom:1px solid var(--line-2);text-align:left;vertical-align:top}
-.lic th{font-size:.66rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.lic th{font-size:.7rem;letter-spacing:.02em;color:var(--muted)}
 .lic code{font-family:var(--mono);font-size:.72rem;color:var(--ink-2);word-break:break-word}
 .lbadge{display:inline-block;font-size:.66rem;font-weight:750;padding:2px 7px;border-radius:6px;white-space:nowrap}
 .lbadge.by{background:#e3f3f2;color:var(--teal-2)}
@@ -345,7 +345,7 @@ details .file-list{padding-bottom:12px}
 .lbadge.mit{background:#e8f0fb;color:#1f5fa8}
 .src-table{width:100%;border-collapse:collapse;font-size:.79rem;margin-top:8px}
 .src-table th,.src-table td{padding:7px 8px;border-bottom:1px solid var(--line-2);text-align:left;vertical-align:top}
-.src-table th{font-size:.66rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.src-table th{font-size:.7rem;letter-spacing:.02em;color:var(--muted)}
 .ack{margin:12px 0 0;padding:12px 14px;background:#f2f7fa;border-left:3px solid var(--teal-bright);border-radius:0 8px 8px 0;font-size:.76rem;color:var(--ink-2);line-height:1.55}
 .ack b{display:block;font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--teal-2);margin-bottom:3px}
 
@@ -354,7 +354,7 @@ details .file-list{padding-bottom:12px}
 .cite-card{padding:20px 22px}
 .cite-card h3{margin:0 0 4px;font-size:.95rem}
 .cite-card p.hint{margin:0 0 6px;font-size:.78rem;color:var(--muted)}
-.cite-card .code{white-space:pre-wrap;word-break:break-word;font-size:.76rem}
+.cite-card .code{white-space:pre-wrap;word-break:break-word;font-size:.76rem;padding-top:40px}
 .author-line{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:14px;font-size:.86rem;color:var(--ink-2)}
 .author-line a{font-weight:600}
 
@@ -411,7 +411,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:30px 0 36px;colo
 <section class="hero" id="top">
   <div class="wrap">
     <p class="eyebrow">Data &amp; code release v1.0.0 · 30 December 2026</p>
-    <h1>Within human genes, the more-used exon of a mutually exclusive pair evolves under stronger constraint</h1>
+    <h1>Within human genes, the <span style="white-space:nowrap">more-used</span> exon of a mutually exclusive pair evolves under stronger constraint</h1>
     <p class="lede">Two alternative exons share one gene, one promoter and one place in the protein. Across 124 human mutually exclusive exon (MXE) pairs in 112 genes, the twin used more often carries higher conservation scores, a lower ratio of nonsynonymous to synonymous divergence, and fewer missense variants in the human population.</p>
     <div class="pills">
       <a class="pill" href="https://doi.org/10.5281/zenodo.25781229" target="_blank" rel="noopener"><span class="dot"></span>DOI: 10.5281/zenodo.25781229</a>
@@ -666,8 +666,8 @@ footer{border-top:1px solid var(--line);background:#fff;padding:30px 0 36px;colo
             <th data-sort="he" scope="col">Heart <span class="arrow"></span></th>
             <th data-sort="mu" scope="col">Muscle <span class="arrow"></span></th>
             <th data-sort="phylo" scope="col">phyloP Δ A−B <span class="arrow"></span></th>
-            <th data-sort="omega" scope="col">codeml ω A / B <span class="arrow"></span></th>
-            <th data-sort="cv" scope="col">ClinVar P/LP A / B <span class="arrow"></span></th>
+            <th data-sort="omega" scope="col">codeml ω (A/B) <span class="arrow"></span></th>
+            <th data-sort="cv" scope="col">ClinVar P/LP (A/B) <span class="arrow"></span></th>
           </tr>
         </thead>
         <tbody id="tbody"></tbody>
