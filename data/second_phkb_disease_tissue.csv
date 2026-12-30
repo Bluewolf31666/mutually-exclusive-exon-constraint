@@ -1,0 +1,33 @@
+gene,disease_tissues,gtex_tissues,basis,unmeasured
+ABCA1,liver;small intestine,Liver;Small Intestine,HDL formation (Tangier disease),
+CACNA1A,cerebellum;cortex,Cerebell;Cortex,"Episodic ataxia type 2, epileptic encephalopathy",
+CACNA1B,brain,Cortex,Neurodevelopmental disorder,
+CACNA1C,heart;brain,Heart - Left;Cortex,"Arrhythmia, neurodevelopmental disorder",
+CACNA1D,sinoatrial node;cochlea,,Sinoatrial node dysfunction and deafness,all
+COL13A1,neuromuscular junction,,Congenital myasthenic syndrome,all
+COL5A1,skin;fibroblast,Skin;fibroblast,Ehlers-Danlos syndrome,
+DLG3,brain,Cortex,Intellectual disability,
+DNM1,brain,Cortex,Epileptic encephalopathy,
+EYA4,heart;cochlea,Heart - Left,"Dilated cardiomyopathy, deafness",cochlea
+FGFR1,GnRH neuron development;cranial suture,,"Hypogonadotropic hypogonadism, craniosynostosis",all
+FGFR2,cranial suture,,Craniosynostosis,all
+LDB3,skeletal muscle,Muscle,Myofibrillar myopathy 4,
+MEFV,neutrophil,Whole Blood,Familial Mediterranean fever,
+NEB,skeletal muscle,Muscle,Nemaline myopathy,
+P4HA1,fibroblast;skeletal muscle,fibroblast;Muscle,Connective tissue disorder,
+P4HA2,sclera,,Myopia,all
+PHKB,liver,Liver,"Glycogen storage disease IXb (mainly liver, muscle symptoms rare)",
+PUS1,skeletal muscle;erythroid marrow,Muscle,"Myopathy, lactic acidosis, sideroblastic anaemia",erythroid marrow
+SCN2A,brain,Cortex,Neurodevelopmental disorder,
+SCN3A,brain,Cortex,Epileptic encephalopathy,
+SCN5A,heart,Heart - Left,"Brugada syndrome, conduction disease",
+SCN8A,brain,Cortex,"Epileptic encephalopathy, intellectual disability",
+SCN9A,dorsal root ganglion,,Sensory neuropathy,all
+SLC25A3,heart;skeletal muscle,Heart - Left;Muscle,"Phosphate carrier deficiency (cardiomyopathy, hypotonia)",
+SLC39A14,liver,Liver,Hypermanganesaemia (liver manganese uptake),
+SNAP25,brain;motor neuron,Cortex,"Presynaptic myasthenia, epilepsy",motor neuron
+STX3,small intestine;retina,Small Intestine,"Microvillus inclusion disease, retinal disease",retina
+TCF12,cranial suture;GnRH neuron,,Craniosynostosis,all
+TCF3,B cell,EBV;Spleen,Agammaglobulinaemia,
+TPM2,skeletal muscle,Muscle,Distal arthrogryposis,
+VPS13B,brain;retina,Cortex,Cohen syndrome,retina

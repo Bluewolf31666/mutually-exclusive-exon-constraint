@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use these data or this code, please cite this record and the paper."
+type: dataset
+title: "Data and code for: Within human genes, the more-used exon of a mutually exclusive pair evolves under stronger constraint"
+authors:
+  - family-names: Choi
+    given-names: "Hyeon Ho"
+    affiliation: "Independent researcher, Incheon, Republic of Korea"
+    orcid: "https://orcid.org/0000-0003-4248-4587"
+version: 1.0.0
+doi: 10.5281/zenodo.25781229
+date-released: 2026-12-30
