@@ -1,6 +1,7 @@
 # Data and code: use and constraint of mutually exclusive exons
 
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25781229-0f7c7c)](https://doi.org/10.5281/zenodo.25781229)
+[![DOI](https://img.shields.io/badge/DOI-10.21203%2Frs.3.rs--12244768%2Fv1-0f7c7c)](https://doi.org/10.21203/rs.3.rs-12244768/v1)
+[![Dataset DOI](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.25781229-0f7c7c)](https://doi.org/10.5281/zenodo.25781229)
 [![GitHub release](https://img.shields.io/github/v/release/Bluewolf31666/mutually-exclusive-exon-constraint?label=release&color=0f7c7c)](https://github.com/Bluewolf31666/mutually-exclusive-exon-constraint/releases/tag/v1.0.0)
 [![Website](https://img.shields.io/badge/website-bluewolf31666.github.io-0f7c7c)](https://bluewolf31666.github.io/mutually-exclusive-exon-constraint/)
 [![Licenses](https://img.shields.io/badge/licenses-CC%20BY%204.0%20%C2%B7%20CC%20BY--NC%204.0%20%C2%B7%20MIT-5f7384)](LICENSE.md)
@@ -8,7 +9,8 @@
 Tables and scripts for the paper "Within human genes, the more-used exon of a mutually exclusive pair evolves under stronger constraint".
 
 - Author: Hyeon Ho Choi, Independent researcher, Incheon, Republic of Korea. ORCID [0000-0003-4248-4587](https://orcid.org/0000-0003-4248-4587)
-- DOI: 10.5281/zenodo.25781229. Citation details are in `CITATION.cff`
+- Preprint: Choi HH (2026). Within human genes, the more-used exon of a mutually exclusive pair evolves under stronger constraint. *Research Square* preprint, posted 31 December 2026. https://doi.org/10.21203/rs.3.rs-12244768/v1
+- Data and code DOI: [10.5281/zenodo.25781229](https://doi.org/10.5281/zenodo.25781229) (version 1.0.0). Dataset citation details are in `CITATION.cff`
 - Project website: [bluewolf31666.github.io/mutually-exclusive-exon-constraint](https://bluewolf31666.github.io/mutually-exclusive-exon-constraint/) — overview, an interactive table of the 124 pairs, figures and reproducibility details
 - Related files: main text, Supplementary Information, Supplementary Tables S1-S6
 
@@ -98,3 +100,11 @@ Annotation: MANE v1.5, GENCODE v50. Divergence: codeml, PAML 4.10.10.
 GTEx acknowledgement: The Genotype-Tissue Expression (GTEx) Project was supported by the Common Fund of the Office of the Director of the National Institutes of Health, and by NCI, NHGRI, NHLBI, NIDA, NIMH, and NINDS. The data used for the analyses described in this manuscript were obtained from the GTEx Portal on 12/25/26 (release v10, dbGaP accession number phs000424.v10.p2).
 
 Junction table: `GTEx_Analysis_2022-06-06_v10_STARv2.7.10a_junctions.gct` (name stored in the downloaded file), obtained 25 December 2026.
+
+## Citation
+
+> Choi HH (2026). Within human genes, the more-used exon of a mutually exclusive pair evolves under stronger constraint. Research Square preprint. https://doi.org/10.21203/rs.3.rs-12244768/v1
+
+Data and code (version 1.0.0):
+
+> Choi HH (2026). Data and code for: Within human genes, the more-used exon of a mutually exclusive pair evolves under stronger constraint (Version 1.0.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25781229
